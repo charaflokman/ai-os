@@ -1,0 +1,150 @@
+# AI OS - Project State
+
+## 1. Project Identity
+* **Name**: `ai-os` (AI Operating System Core & CLI/Desktop)
+* **Type**: Local-first, policy-aware multi-agent orchestration core, CLI, and Electron Desktop Application.
+* **Version**: `0.1.0`
+* **Licensing/Private**: Private (`private: true` in package.json)
+* **Target Audience**: AI researchers, local automation developers, and power-users desiring complete control over local & cloud model execution, policy gates, and local data privacy.
+
+## 2. Product Vision
+To build a fully trusted, private-first multi-agent operating system that allows users to seamlessly decompose user requests (Missions) into modular plans executed by highly specialized agents (LLM-based or deterministic). The system guarantees cost, quota, security, and policy compliance, preserving complete offline data-handling (except for selected provider calls) with a beautiful multilingual Electron interface.
+
+## 3. Current Architecture
+* **Composition Root**: `src/core/system.ts` (`createPhase2SystemWithAccounts`) centralizes dependencies, building provider networks and injecting registries (account, model, agents).
+* **Execution Flow**:
+  1. Intake Agent (`src/core/intake.ts`) processes user request and produces a standardized `MissionBrief`.
+  2. Orchestrator (`src/core/planner.ts`) plans a task workflow dependency graph (DAG).
+  3. Difficulty Agent (`src/core/difficulty.ts`) profile tasks (input/output tokens, risk, complexity).
+  4. Model Router (`src/core/router.ts`) selects candidate routes respecting policy/quota.
+  5. Executor (`src/core/executor.ts`) executes DAG nodes, managing locks, context, tool loops, and recovery.
+  6. Audit, Tracing, Memory, and Failure logs record the execution durably and securely.
+* **Desktop Layer**: `desktop/service/appService.ts` wraps the Phase 2 system. `desktop/main.ts` manages window sandboxing, IPC dispatch, and RTL locales rendering.
+
+## 4. Core Components
+* **System Composition (`src/core/system.ts`)**: Initializes core services, registers providers, and maps extra account env variables or OAuth specifications.
+* **State Store (`src/core/state.ts`)**: Reads/writes task profiles (`mission.json`, `plan.json`, `state.json`) with directory structures inside `workspace/`.
+* **Atomic Store (`src/core/atomicStore.ts`)**: Ensures atomic file transactions (`writeJsonAtomic`, `readJsonStrict`) via temporary files, `fsync`, and renaming.
+* **Task Lock (`src/core/taskLock.ts`)**: Inter-process single-flight file lock to prevent simultaneous state writes on the same task ID.
+* **Audit Trail (`src/core/audit.ts`)**: SHA-256 tamper-evident hash-chained logging of all critical execution milestones.
+
+## 5. Agents
+* `DailyMissionIntakeAgent` (llm/adaptive): Conducts user interview for ambiguous objectives.
+* `MasterAgent` (llm): Drives final outcome alignment and mission validation.
+* `ExecutiveAgent` (llm): Prioritizes execution steps and decides replanning of failed pipelines.
+* `WorkflowOrchestrator` (deterministic): Decomposes objectives into Workflow DAG nodes.
+* `TaskDifficultyAgent` (deterministic): Profiles task resource limits (TPM, RPM, cost bounds).
+* `NaturalWritingAgent` (llm): Editorial, copy, and writing optimizer.
+
+## 6. Providers
+* **MockProvider** (`src/providers/mockProvider.ts`): Unified mock adapter with simulated failure switches (`failNext`, `timeoutNext`, `unavailable`).
+* **GeminiProvider** & **GeminiOAuthProvider** (`src/providers/gemini/`): Integrates real Google GenAI SDK.
+* **OpenAIProvider** & **AnthropicProvider**: Standard developer REST-based completions.
+* **OpenRouterProvider**: Large cloud aggregation provider.
+* **LocalOllamaProvider**: Keyless local inference provider.
+* **CompatProvider**: Mistral, DeepSeek, and Groq adapters.
+
+## 7. Models
+* **Mock catalog**: `mock-gpt-4o`, `mock-claude-3-5-sonnet`, `mock-gemini-2.5-flash`, etc.
+* **Production catalogs**: Specified in `geminiModels.ts`, `openaiModels.ts`, `anthropicModels.ts`, etc. carrying context limits, latency parameters, cost scores, and policy flags.
+
+## 8. Accounts
+* **Account Registry (`src/core/accountRegistry.ts`)**: Houses active `AccountResource` configurations, mapping identifiers, authentication types, and cached quotas.
+* **Account Manager (`src/core/accountManager.ts`)**: Persists registered extra credentials and env mappings in `.ai-os/accounts.json` without exposing private key values.
+* **Connection Manager (`src/core/connectionManager.ts`)**: Handles local connection status, OAuth credential pairing, and session/refresh token resolution.
+
+## 9. Skills
+* (Planned for later phase) Dynamic, modular custom competencies composed, registered, and executed by agent models. Basic skills are currently embedded as deterministic prompts or hardcoded behaviors.
+
+## 10. Tools
+* **Tool Registry (`src/core/tools.ts`)**: Declares standard tool schema structure (`ToolDefinition`) and contains `math.evaluate` helper. The system enforces strict allowlists (`toolAllowlist`) during executive runtime.
+
+## 11. Plugins
+* (Planned for later phase) Marketplaces and external integration points allowing declarative expansion of tool and agent boundaries.
+
+## 12. Memory
+* **Session Memory (`src/core/sessionMemory.ts`)**: Holds highly contextual, bounded, and sanitized short-term trace records for nodes to consume across iterations.
+
+## 13. Learning Systems
+* (Planned for later phase) Offline optimization and feedback loops that fine-tune agent prompt structures and route preferences.
+
+## 14. Recommendation Systems
+* (Planned for later phase) Model and resource recommendations based on historical accuracy and latency.
+
+## 15. UI / Desktop
+* **Electron Framework**: HTML/CSS/JS frontend communicating with single IPC channel `aios:invoke` with exactly 26 validation-guarded commands.
+* **Localization**: 5 fully localized configurations (ar, en, es, fr, it) with automatic RTL layout formatting when Arabic is selected.
+* **Command Palette**: Ctrl+K command bar supporting fuzzy execution of system commands.
+
+## 16. Security
+* **Secrets Redaction**: `redactSecrets` filters traces and logs using regex arrays to wipe obvious keys (`sk-`, `AIza`, `ghp_`, bearer tokens).
+* **Process Sandboxing**: Electron runs with `contextIsolation`, no `nodeIntegration`, and strict Content Security Policy denying raw network requests from the renderer.
+
+## 17. Policies
+* **Policy Engine (`src/core/policy.ts`)**: Evaluates policies (Allowed, Prohibited, Unknown/Requires Approval) on provider keys and operational bounds.
+
+## 18. Quotas
+* **Quota Manager (`src/core/quotaManager.ts`)**: Keeps local TPM/RPM tracking. Reconciles usage using model estimation or live headers returned in provider completions.
+
+## 19. Workflows
+* Core workflows represent execution pipelines defined as dependency graphs. Plan validation rejects circular dependencies, duplicates, or missing dependencies.
+
+## 20. Tests
+* Over 220 unit tests testing registry behaviors, quotas, fallbacks, retry logic, concurrency patterns, and local storage state limits.
+
+## 21. Current Capabilities
+* Fully autonomous mock execution loop with robust resilience (retry, route fallback, recovery).
+* Complex RTL Arabization, interactive diagnostics (`npm run doctor`), secure secrets management, multi-process execution safeguards, SHA-256 chained audit trailing.
+
+## 22. Missing Capabilities
+* Real provider calls under real network quota headers have not been tested because dependencies are not installed in the read-only sandbox.
+* Dynamic Skill Composition & Discovery.
+* Tool Sandbox/Isolated Lifecycle manager.
+
+## 23. Known Limitations
+* Process lacks an automatic execution resume after a crash (the in-flight write-ahead marker warns but does not resume to avoid duplicate charging risks).
+* Local credentials are only managed from the CLI or mocked desktop views.
+
+## 24. Important Design Decisions
+* Decouple LLM agents from deterministic handlers (keep agents only when reasoning/judgment is needed).
+* Never write real secrets or tokens on disk. Only store environment variable names.
+* Atomic disk operations protect tasks against partial writes or corrupted JSON files.
+
+## 25. Current Implementation Status
+* **Nucleus (Core Foundation)**: Stable, heavily tested, clean design.
+* **Desktop App**: Ready-to-package Electron application with smoke-test coverage.
+
+## 26. Future Planned Capabilities
+* Dynamic streaming UI updates and execution cancellation.
+* Multi-process browser automation sandbox.
+* Automated prompt tuning.
+
+## 27. Phase History
+* **Phase 1-18**: Native CLI execution, providers mock catalog, and security layers.
+* **Phase 19**: Mode System integration, agent registry setup, RTL design polish.
+
+---
+
+## CHANGE HISTORY
+
+### Prompt 2/10
+Date: 2026-08-04
+Summary: Implemented deterministic task state transitions and comprehensive Workflow DAG cycle/duplicate validation rules. Added detailed unit tests.
+Files changed:
+- `src/core/state.ts` (added status transition validation, `transitionTo`)
+- `src/core/executor.ts` (refactored to utilize `transitionTo`, integrated fail-fast plan validation)
+- `src/core/planner.ts` (added recursive validation `validateWorkflowPlan`)
+- `tests/state_and_dag.test.ts` (new state/DAG test suite)
+- `docs/AI-OS-PROJECT-STATE.md` (created state tracking file)
+New capabilities:
+- **Task State Machine Validation**: Strictly guards task state status updates. Rejects illegal jumps (e.g. created -> running is allowed, but completed -> running is rejected).
+- **DAG Soundness Enforcement**: Automatically checks plans at execution start. Fail-fast throws for duplicate node IDs, missing dependency nodes, or cyclic (circular) dependencies before writing files or calling models.
+Modified capabilities:
+- Refactored `executor.ts` status transitions from raw properties mutation to validated functional transition triggers.
+Tests:
+- Added 3 extensive test blocks inside `tests/state_and_dag.test.ts` verifying DAG cycle detection, duplicate node IDs, malformed attributes, and illegal transition assertions. Passed 100% cleanly.
+Architecture decisions:
+- Made state machine transition rules central to `state.ts` to keep `executor.ts` provider-agnostic and decoupled from domain rule details.
+- Placed validation checks on the execution boundary in `executor.ts` to ensure no corrupted structures reach local storage or API quota counters.
+Known limitations:
+- Package resolution for `@google/genai` continues to prevent real provider integration suites from executing in the sandbox environment (since installing packages is disabled).

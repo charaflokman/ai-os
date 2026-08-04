@@ -2,8 +2,9 @@ import type { ExecutionOptions, ExecutionResult, MissionBrief, RouteDecision, Ru
 import { nowIso } from "./ids.ts";
 import { TaskDifficultyAgent } from "./difficulty.ts";
 import { ModelRouter } from "./router.ts";
+import { validateWorkflowPlan } from "./planner.ts";
 import { ApprovalGate } from "./approval.ts";
-import { FileStateStore, initialState } from "./state.ts";
+import { FileStateStore, initialState, transitionTo } from "./state.ts";
 import { LocalTraceStore, redactSecrets } from "./tracing.ts";
 import { ResultsReporter } from "./reporting.ts";
 import { consumeQuota } from "./quota.ts";
@@ -117,6 +118,9 @@ export class WorkflowExecutor {
   }
 
   private async runOnce(mission: MissionBrief, plan: WorkflowPlan, options: ExecutionOptions = {}): Promise<ExecutionResult> {
+    // Validate the workflow DAG plan before execution
+    validateWorkflowPlan(plan);
+
     // Phase 8 — one execution run of a task carries one runId, shared by every
     // trace and failure record of this run (correlation with the audit
     // lifecycle is via (taskId, nodeId, timestamp)).
@@ -127,13 +131,13 @@ export class WorkflowExecutor {
     let state = await this.stateStore.exists(mission.taskId)
       ? await this.stateStore.loadState(mission.taskId)
       : initialState(mission.taskId);
-    state.status = "running";
+    transitionTo(state, "running");
     if (!state.warnings) state.warnings = [];
     state.inFlight = state.inFlight ?? null;
     await this.effect("audit", mission.taskId, null, state, () => this.audit("info", "mission_started", { objective: mission.objective, nodeCount: plan.nodes.length, riskLevel: mission.riskLevel }, mission.taskId, null));
 
     if (plan.nodes.length === 0) {
-      state.status = "failed";
+      transitionTo(state, "failed");
       state.currentNodeId = null;
       state.inFlight = null;
       await this.stateStore.saveState(state);
@@ -169,7 +173,7 @@ export class WorkflowExecutor {
         const request = { ...this.approvalGate.createRequest(mission.taskId, current, mission.riskLevel), approved };
         state.approvals.push(request);
         if (!approved) {
-          state.status = "blocked";
+          transitionTo(state, "blocked");
           state.inFlight = null;
           // Phase 12 — commit the blocked state BEFORE any side store write:
           // the state file is the sole authoritative commit point on every
@@ -188,7 +192,7 @@ export class WorkflowExecutor {
       const resourcePlan = this.router.buildResourcePlan(mission, difficulty);
       const route = resourcePlan.selected ?? resourcePlan.legalCandidates[0] ?? null;
       if (!route) {
-        state.status = "failed";
+        transitionTo(state, "failed");
         state.failedNodeIds.push(current.nodeId);
         state.inFlight = null;
         current.error = resourcePlan.blockedReasons.join("; ") || "no_route";
@@ -254,7 +258,7 @@ export class WorkflowExecutor {
         await this.flushWarnings(state, warningsBeforeEffects);
         completedThisRun += 1;
       } catch (err) {
-        state.status = "failed";
+        transitionTo(state, "failed");
         state.failedNodeIds.push(current.nodeId);
         state.inFlight = null;
         current.error = redactSecrets(err instanceof Error ? err.message : String(err));
@@ -275,7 +279,7 @@ export class WorkflowExecutor {
       }
 
       if (options.interruptAfterCompletedNodes && completedThisRun >= options.interruptAfterCompletedNodes) {
-        state.status = "interrupted";
+        transitionTo(state, "interrupted");
         state.currentNodeId = current.nodeId;
         state.inFlight = null;
         await this.stateStore.saveState(state);
@@ -286,7 +290,7 @@ export class WorkflowExecutor {
       }
     }
 
-    state.status = "completed";
+    transitionTo(state, "completed");
     state.currentNodeId = null;
     state.inFlight = null;
     await this.stateStore.saveState(state);
