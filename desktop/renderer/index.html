@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <title>AI OS Desktop</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">AI</div>
+        <div class="brand-text">
+          <strong>AI OS</strong>
+          <span>Control Center</span>
+        </div>
+      </div>
+      <nav id="nav" aria-label="Primary"></nav>
+      <div id="side-status" class="side-status">
+        <span id="side-dot" class="dot unknown" aria-hidden="true"></span>
+        <span id="side-label" class="label">…</span>
+        <span id="side-count" class="count"></span>
+      </div>
+    </aside>
+
+    <div id="main-column">
+      <header id="topbar">
+        <div id="page-title">
+          <h1 id="topbar-title">…</h1>
+          <p id="topbar-subtitle" class="topbar-sub"></p>
+        </div>
+        <div id="topbar-right">
+          <span id="tb-health" class="tb-pill">
+            <span id="tb-dot" class="dot unknown" aria-hidden="true"></span>
+            <span id="tb-health-label">…</span>
+          </span>
+          <span id="tb-active" class="tb-pill tb-muted"></span>
+          <label id="tb-lang-wrap" class="tb-select" title="">
+            <span class="tb-icon" aria-hidden="true"></span>
+            <select id="tb-lang" aria-label="Language"></select>
+          </label>
+          <button id="tb-palette" class="tb-button" type="button" aria-label="Command palette"></button>
+          <button id="tb-mode" class="tb-button" type="button" aria-label="Developer mode"></button>
+          <button id="tb-theme" class="tb-button" type="button" aria-label="Toggle theme"></button>
+          <button id="tb-refresh" class="tb-button" type="button" aria-label="Refresh"></button>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden" role="alert"></div>
+
+      <main id="content">
+        <section id="screen-dashboard" class="screen">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-dashboard" class="screen-body"></div>
+        </section>
+
+        <section id="screen-tasks" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-tasks" class="screen-body"></div>
+        </section>
+
+        <section id="screen-agents" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-agents" class="screen-body"></div>
+        </section>
+
+        <section id="screen-command" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-command" class="screen-body"></div>
+        </section>
+
+        <section id="screen-providers" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-providers" class="screen-body"></div>
+        </section>
+
+        <section id="screen-accounts" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-accounts" class="screen-body"></div>
+        </section>
+
+        <section id="screen-models" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-models" class="screen-body"></div>
+        </section>
+
+        <section id="screen-quota" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-quota" class="screen-body"></div>
+        </section>
+
+        <section id="screen-local-models" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-local-models" class="screen-body"></div>
+        </section>
+
+        <section id="screen-monitor" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-monitor" class="screen-body"></div>
+        </section>
+
+        <section id="screen-graph" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-graph" class="screen-body"></div>
+        </section>
+
+        <section id="screen-audit" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-audit" class="screen-body"></div>
+        </section>
+
+        <section id="screen-memory" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-memory" class="screen-body"></div>
+        </section>
+
+        <section id="screen-failures" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-failures" class="screen-body"></div>
+        </section>
+
+        <section id="screen-doctor" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-doctor" class="screen-body"></div>
+        </section>
+
+        <section id="screen-settings" class="screen hidden">
+          <div class="screen-head"><h2></h2><p class="screen-sub"></p></div>
+          <div id="view-settings" class="screen-body"></div>
+        </section>
+      </main>
+    </div>
+
+    <aside id="inspector" class="inspector hidden" aria-label="Context panel" role="dialog" aria-modal="true">
+      <div id="inspector-content"></div>
+    </aside>
+    <div id="inspector-backdrop" class="inspector-backdrop hidden"></div>
+  </div>
+
+  <div id="palette-backdrop" class="palette-backdrop hidden"></div>
+  <div id="palette" class="palette hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-box">
+      <div class="palette-input-row">
+        <span class="palette-icon" aria-hidden="true"></span>
+        <input id="palette-input" type="text" autocomplete="off" spellcheck="false" aria-label="Command palette input" />
+        <kbd id="palette-esc" class="kbd">Esc</kbd>
+      </div>
+      <ul id="palette-list" class="palette-list" role="listbox"></ul>
+      <div id="palette-empty" class="palette-empty hidden"></div>
+      <div id="palette-foot" class="palette-foot"></div>
+    </div>
+  </div>
+
+  <div id="setup-overlay" class="setup-overlay hidden" aria-label="Initial setup" role="dialog" aria-modal="true">
+    <div class="setup-card">
+      <div class="setup-head">
+        <h2 id="setup-title"></h2>
+        <p id="setup-subtitle" class="setup-sub"></p>
+      </div>
+      <div id="setup-providers" class="setup-providers"></div>
+      <div id="setup-local" class="setup-local"></div>
+      <p id="setup-privacy" class="setup-privacy"></p>
+      <div id="setup-storage" class="setup-storage"></div>
+      <div id="setup-actions" class="setup-actions">
+        <button id="setup-test" class="btn" type="button"></button>
+        <button id="setup-save" class="btn primary" type="button"></button>
+        <button id="setup-skip" class="btn ghost" type="button"></button>
+      </div>
+      <div id="setup-errors" class="setup-errors"></div>
+    </div>
+  </div>
+
+  <script src="lib/i18n.js"></script>
+  <script src="lib/router.js"></script>
+  <script src="lib/format.js"></script>
+  <script src="lib/chart.js"></script>
+  <script src="app-icons.js"></script>
+  <script src="locales/en.js"></script>
+  <script src="locales/ar.js"></script>
+  <script src="locales/fr.js"></script>
+  <script src="locales/es.js"></script>
+  <script src="locales/it.js"></script>
+  <script src="app-main.js"></script>
+</body>
+</html>

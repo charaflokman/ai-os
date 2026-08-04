@@ -1,0 +1,42 @@
+{
+  "name": "ai-os",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local-first, policy-aware multi-agent AI OS core and CLI: routing, quota, reliability, security, and real provider adapters (Gemini, Anthropic, OpenAI, OpenRouter, Ollama) with honest UNVERIFIED live status until credentials are configured.",
+  "bin": {
+    "ai-os": "./src/cli/index.ts"
+  },
+  "main": "desktop/main.ts",
+  "scripts": {
+    "start": "node src/cli/index.ts start",
+    "doctor": "node src/cli/index.ts doctor",
+    "task": "node src/cli/index.ts task",
+    "status": "node src/cli/index.ts status",
+    "test": "node --test tests/*.test.ts",
+    "check:secrets": "node src/cli/index.ts doctor --strict",
+    "verify:live": "node src/cli/index.ts verify --phase2",
+    "test:integration": "node --test tests/integration/*/*_live.test.ts",
+    "test:integration:gemini": "node --test tests/integration/gemini/gemini_live.test.ts",
+    "test:integration:anthropic": "node --test tests/integration/anthropic/anthropic_live.test.ts",
+    "test:integration:openai": "node --test tests/integration/openai/openai_live.test.ts",
+    "test:integration:openrouter": "node --test tests/integration/openrouter/openrouter_live.test.ts",
+    "test:integration:ollama": "node --test tests/integration/ollama/ollama_live.test.ts",
+    "test:desktop": "node --test desktop/tests/*.test.ts",
+    "desktop:dev": "electron .",
+    "desktop:smoke": "electron . --smoke",
+    "desktop:icon": "node scripts/make-ai-os-icon.mjs",
+    "desktop:package": "npm run desktop:icon && electron-packager . AI-OS-Desktop --platform=win32 --arch=x64 --out=dist --overwrite --icon=desktop/assets/ai-os.ico --ignore=\"^/desktop/tests\" --ignore=\"^/tests\" --ignore=\"^/docs\" --ignore=\"^/.research\" --ignore=\"^/workspace\" --ignore=\"^/private\" --ignore=\"^/dist\" --ignore=\"^/\\.git\" --electron-version=43.2.0",
+    "desktop:package:smoke": "npm run desktop:package && set AIOS_ROOT=%TEMP%\\aios_pkg_smoke&& .\\dist\\AI-OS-Desktop-win32-x64\\AI-OS-Desktop.exe --smoke"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@google/genai": "^2.15.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.0.4",
+    "electron": "^43.2.0"
+  }
+}

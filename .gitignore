@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+
+workspace/
+.research/
+private/
+.ai-os/
+
+*.log
+*.tmp
