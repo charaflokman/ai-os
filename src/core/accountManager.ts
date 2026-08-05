@@ -36,6 +36,13 @@ export interface OfficialAuthFact {
 
 /** Official authentication mechanisms per provider (E). Nothing invented. */
 export const OFFICIAL_AUTH_FACTS: Record<string, OfficialAuthFact> = {
+  huggingface: {
+    kind: "api_key",
+    official: true,
+    envName: "HF_TOKEN",
+    multipleAccounts: true,
+    note: "Hugging Face Inference API token — official mechanism.",
+  },
   gemini: {
     kind: "api_key",
     official: true,
@@ -138,7 +145,7 @@ export interface ManagedAccountView {
   note: string;
 }
 
-export const ACCOUNT_ENV_NAME_RE = /^(OPENAI|ANTHROPIC|GEMINI|GOOGLE|OPENROUTER|MISTRAL|DEEPSEEK|GROQ)_API_KEY(_[A-Z0-9_]{1,32})?$/;
+export const ACCOUNT_ENV_NAME_RE = /^(OPENAI|ANTHROPIC|GEMINI|GOOGLE|OPENROUTER|MISTRAL|DEEPSEEK|GROQ)_API_KEY(_[A-Z0-9_]{1,32})?$|^HF_TOKEN(_[A-Z0-9_]{1,32})?$/;
 
 export function isValidAccountEnvName(name: string): boolean {
   return ACCOUNT_ENV_NAME_RE.test(name);
@@ -432,5 +439,6 @@ export class AiAccountManager {
 
 function providerKindFor(providerId: string): string {
   const kind = providerId.toLowerCase().replace(/^mock-/, "");
+  if (kind === "huggingface") return "future";
   return kind === "gemini" ? "google_gemini" : kind;
 }

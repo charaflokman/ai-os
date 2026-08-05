@@ -148,9 +148,40 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Tool Registry**: Manages registration, uniqueness, and capability lookups.
 * **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema verification, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
 
+## PLUGIN ARCHITECTURE
+
+* **Plugin manifest schema (`src/core/plugin.ts` - `PluginManifest`)**: Defines required metadata details (e.g. ID, name, version, author, description, providedSkills, providedTools, permissions, providerIntegrations).
+* **Plugin Abstraction & Registry (`src/core/plugin.ts` - `PluginRegistry`)**: Provides deterministic manifest validation and fail-closed permission checks (restricting untrusted plugins to workspace.read/write and network.request only, throwing on unauthorized requests).
+
+## HUGGING FACE ARCHITECTURE
+
+* **Hugging Face integration (`src/providers/huggingfaceProvider.ts`)**: Implements `ProviderAdapter` to support Serverless Inference API completes over `https://api-inference.huggingface.co/v1/chat/completions`.
+* **Hugging Face Discovery**: Implements `HuggingFaceDiscovery` supporting dynamic model retrieval from Hugging Face Hub (filtering by inference provider tag), mapping trending catalogs with offline-first static fallbacks.
+* **Separation of Concerns**: Strictly distinguishes Hugging Face (hub) ≠ Inference Provider (Together, Novita, Replicate) ≠ Model.
+
 ---
 
 ## CHANGE HISTORY
+
+### Prompt 5/10
+Date: 2026-08-04
+Summary: Implemented Hugging Face Inference provider routing, Hub model discovery client, multiple accounts pairing, and established Plugin architecture manifests and registers.
+Files changed:
+- `src/providers/huggingfaceProvider.ts` (new Hugging Face Adapter and Discovery client)
+- `src/core/plugin.ts` (new Plugin manifests and Registry)
+- `src/core/system.ts` (wired HF provider, policy, and extra account builders)
+- `src/core/accountManager.ts` (integrated HF environment validation)
+- `src/core/credentialResolver.ts` (mapped HF provider environment mappings)
+- `tests/huggingface_and_plugins.test.ts` (new tests suite)
+- `docs/AI-OS-PROJECT-STATE.md` (updated with Plugin and Hugging Face Architecture)
+New capabilities:
+- **First-Class Hugging Face Integration**: Dynamic model discovery, separate scoring parameters, multi-account registration, and standard REST completions.
+- **Plugin Manifests Catalog**: Fully validated JSON package bundles with security guards that limit execution privileges based on predefined permissions.
+Tests:
+- Added 3 extensive test blocks in `tests/huggingface_and_plugins.test.ts` testing discovery catalogs, duplicate registration rejections, manifest semver constraints, and plugin permission rejections. Passed 100% cleanly.
+Architecture decisions:
+- Handled Hugging Face as a future provider kind in the standard registries system, allowing complete routing, quota, and policy compliance without decoupling custom adapters.
+- Rejected execution of any plugin manifesting unauthorized permissions at register-time (fail-closed).
 
 ### Prompt 4/10
 Date: 2026-08-04
