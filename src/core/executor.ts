@@ -4,6 +4,7 @@ import { TaskDifficultyAgent } from "./difficulty.ts";
 import { ModelRouter } from "./router.ts";
 import { validateWorkflowPlan } from "./planner.ts";
 import { ApprovalGate } from "./approval.ts";
+import { ExecutableAgentRegistry, AgentInput } from "./agent.ts";
 import { FileStateStore, initialState, transitionTo } from "./state.ts";
 import { LocalTraceStore, redactSecrets } from "./tracing.ts";
 import { ResultsReporter } from "./reporting.ts";
@@ -38,6 +39,7 @@ export class WorkflowExecutor {
   private readonly approvalGate = new ApprovalGate();
   private readonly reporter = new ResultsReporter();
   private readonly assembler = new ContextAssembler();
+  private readonly executableAgents = new ExecutableAgentRegistry();
 
   private readonly providers: ProviderAdapter[];
   private readonly router: ModelRouter;
@@ -212,15 +214,56 @@ export class WorkflowExecutor {
 
       let recoveryRuns = 0;
       try {
-        let completion = await this.runWithFallback(
-          route,
-          difficulty,
-          mission,
-          current,
-          options,
-          outputs,
-          deferredOutputTokens
-        );
+        let completion;
+        const agent = this.executableAgents.get(current.assignedTo);
+        if (agent) {
+          const agentInput: AgentInput = {
+            missionId: mission.taskId,
+            taskId: mission.taskId,
+            nodeId: current.nodeId,
+            objective: current.title,
+            context: mission.context,
+            dependencies: Object.fromEntries(outputs.entries()),
+            constraints: mission.constraints,
+            requiredCapabilities: current.verification,
+          };
+          const agentResult = await agent.execute(agentInput, async (promptText) => {
+            const stepCompletion = await this.runWithFallback(
+              route,
+              difficulty,
+              { ...mission, objective: promptText },
+              current,
+              options,
+              outputs,
+              deferredOutputTokens
+            );
+            return stepCompletion.content;
+          });
+          if (!agentResult.success) {
+            throw new Error(agentResult.errors.join("; ") || "agent_execution_failed");
+          }
+          // Adapt AgentResult to the expected completion structure
+          completion = {
+            route,
+            usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0, timestamp: nowIso(), source: "ESTIMATED" as const },
+            latencyMs: 0,
+            retries: 0,
+            errors: agentResult.errors,
+            toolsUsed: [] as string[],
+            content: agentResult.output,
+            fallbackUsed: false,
+          };
+        } else {
+          completion = await this.runWithFallback(
+            route,
+            difficulty,
+            mission,
+            current,
+            options,
+            outputs,
+            deferredOutputTokens
+          );
+        }
         if (options.evaluate === true && (options.recoveryAttempts ?? 0) > 0) {
           for (let attempt = 0; attempt <= (options.recoveryAttempts ?? 0); attempt += 1) {
             const evaluation = evaluateNode(current, completion.content, mission, nowIso());

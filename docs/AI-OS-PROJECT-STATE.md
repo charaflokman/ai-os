@@ -123,9 +123,39 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Phase 1-18**: Native CLI execution, providers mock catalog, and security layers.
 * **Phase 19**: Mode System integration, agent registry setup, RTL design polish.
 
+## AGENT ARCHITECTURE
+
+* **Agent Abstraction (`src/core/agent.ts`)**: Defines `ExecutableAgent` interface carrying id, name, role, capabilities, constraints, and `execute(input, runCall)`.
+* **Agent Types**: Supports deterministic (WorkflowOrchestratorAgent, VerificationServiceAgent), LLM-powered (ResearchAgent, ImplementationAgent, NaturalWritingAgent), and hybrid (EvaluatorAgent, ResultsReporterAgent) agents, as well as human-gates (ApprovalAgent).
+* **Agent Capabilities**: Declares specific operational capabilities (e.g., `["research", "sources"]`, `["coding"]`, `["testing"]`) mapped directly to planner/node types.
+* **Agent Registry (`src/core/agent.ts` - `ExecutableAgentRegistry`)**: Centralized catalog providing lookup by agent ID or capabilities.
+* **Orchestrator & Workflow Integration**: Integrates directly with the `WorkflowExecutor` (`src/core/executor.ts`). The executor delegates the actual execution of DAG nodes directly to resolved `ExecutableAgent` instances.
+* **Agent Execution Contract**: Predictable input (`AgentInput` carrying task objective, previous outputs/dependencies, constraints) and structured output (`AgentResult` carrying status, output text, artifacts, metadata, and errors).
+* **Agent Failure Behavior**: Emits explicit status (`SUCCESS`, `FAILED`, `BLOCKED`, `REQUIRES_APPROVAL`, `TIMEOUT`, `UNAVAILABLE`) preserving task rollback integrity.
+* **Agent ↔ Router Relationship**: Agents do not directly choose providers/models or API keys. They receive a `runCall` callback from the executor, keeping agents provider-agnostic and respecting central routing, policy, and quota mechanisms.
+* **Agent Observability**: Integrated into core audit, trace-log, session-memory, and failure-ledger systems.
+
 ---
 
 ## CHANGE HISTORY
+
+### Prompt 3/10
+Date: 2026-08-04
+Summary: Designed and implemented a robust, provider-agnostic Agent & Orchestration Architecture, including executable abstraction layers, a structured registries catalog, and integrated execution delegation.
+Files changed:
+- `src/core/agent.ts` (new file with Agent abstractions, default agent implementations, and registries)
+- `src/core/executor.ts` (integrated ExecutableAgent lookup and runCall delegation inside runOnce)
+- `tests/agent_system.test.ts` (new agent test suite)
+- `docs/AI-OS-PROJECT-STATE.md` (updated with Agent Architecture)
+New capabilities:
+- **Unified Agent Abstraction**: Predictable `ExecutableAgent` interface wrapping deterministic, LLM-powered, hybrid, and human-gate agents.
+- **Provider-Agnostic Execution Delegation**: Executes nodes by delegating to resolved agents via a `runCall` callback, separating prompt and agent logic from routing, policy, quota, and credential details.
+- **Comprehensive Agent registries lookup**: Dynamic find-by-capability lookup and fail-closed unique-ID constraints.
+Tests:
+- Added pure unit tests for ExecutableAgentRegistry and ResearchAgent execution alongside a skip-gated end-to-end integration test (satisfying local dependency restrictions cleanly).
+Architecture decisions:
+- Segregated the agent execution logic to a dedicated file `src/core/agent.ts` to keep the agent system decoupled from the executor engine.
+- Leveraged the executor's `runWithFallback` method as a scoped `runCall` callback so agents stay strictly decoupled from models, providers, and rate limits.
 
 ### Prompt 2/10
 Date: 2026-08-04
