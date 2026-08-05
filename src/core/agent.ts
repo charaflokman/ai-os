@@ -33,6 +33,8 @@ export interface ExecutableAgent {
   name: string;
   role: string;
   capabilities: string[];
+  skills: string[];
+  tools: string[];
   constraints: string[];
   execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult>;
 }
@@ -43,6 +45,8 @@ export class WorkflowOrchestratorAgent implements ExecutableAgent {
   readonly name = "Workflow Orchestrator";
   readonly role = "Workflow Orchestrator";
   readonly capabilities = ["planning", "dag", "orchestration"];
+  readonly skills = [];
+  readonly tools = [];
   readonly constraints = [];
 
   async execute(input: AgentInput): Promise<AgentResult> {
@@ -63,6 +67,8 @@ export class ResearchAgent implements ExecutableAgent {
   readonly name = "Research Agent";
   readonly role = "Research Agent";
   readonly capabilities = ["research", "sources", "evidence"];
+  readonly skills = ["skill_research"];
+  readonly tools = ["web.search"];
   readonly constraints = [];
 
   async execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult> {
@@ -96,6 +102,8 @@ export class ImplementationAgent implements ExecutableAgent {
   readonly name = "Implementation Agent";
   readonly role = "Implementation Agent";
   readonly capabilities = ["coding", "implementation"];
+  readonly skills = ["skill_coding"];
+  readonly tools = ["text.transform"];
   readonly constraints = [];
 
   async execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult> {
@@ -129,6 +137,8 @@ export class VerificationServiceAgent implements ExecutableAgent {
   readonly name = "Verification Service";
   readonly role = "Verification Service";
   readonly capabilities = ["testing", "verification"];
+  readonly skills = ["skill_testing"];
+  readonly tools = ["workflow.validate"];
   readonly constraints = [];
 
   async execute(input: AgentInput): Promise<AgentResult> {
@@ -149,6 +159,8 @@ export class NaturalWritingAgent implements ExecutableAgent {
   readonly name = "Natural Writing & Editorial Agent";
   readonly role = "Natural Writing & Editorial Agent";
   readonly capabilities = ["writing", "editing", "editorial"];
+  readonly skills = [];
+  readonly tools = ["text.transform"];
   readonly constraints = ["preserve meaning", "maintain factual accuracy"];
 
   async execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult> {
@@ -182,6 +194,8 @@ export class ApprovalAgent implements ExecutableAgent {
   readonly name = "Approval Agent";
   readonly role = "Approval Agent";
   readonly capabilities = ["approval", "human-gate"];
+  readonly skills = [];
+  readonly tools = [];
   readonly constraints = [];
 
   async execute(input: AgentInput): Promise<AgentResult> {
@@ -202,6 +216,8 @@ export class EvaluatorAgent implements ExecutableAgent {
   readonly name = "Evaluator";
   readonly role = "Evaluator";
   readonly capabilities = ["evaluation", "quality", "verification"];
+  readonly skills = ["skill_analysis"];
+  readonly tools = ["data.inspect"];
   readonly constraints = [];
 
   async execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult> {
@@ -235,6 +251,8 @@ export class ResultsReporterAgent implements ExecutableAgent {
   readonly name = "Results Reporter";
   readonly role = "Results Reporter";
   readonly capabilities = ["reporting", "summary"];
+  readonly skills = [];
+  readonly tools = [];
   readonly constraints = [];
 
   async execute(input: AgentInput, runCall: (prompt: string) => Promise<string>): Promise<AgentResult> {

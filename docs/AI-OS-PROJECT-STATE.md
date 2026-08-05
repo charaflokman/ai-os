@@ -135,9 +135,39 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Agent ↔ Router Relationship**: Agents do not directly choose providers/models or API keys. They receive a `runCall` callback from the executor, keeping agents provider-agnostic and respecting central routing, policy, and quota mechanisms.
 * **Agent Observability**: Integrated into core audit, trace-log, session-memory, and failure-ledger systems.
 
+## SKILL ARCHITECTURE
+
+* **Skill Abstraction (`src/core/skill.ts`)**: Defines the `Skill` interface describing a reusable capability (e.g. ID, name, version, requiredTools, permissions, supportedAgents).
+* **Default System Skills**: Automatically boots with 4 default skills: `skill_research`, `skill_analysis`, `skill_coding`, and `skill_testing`, which specify capabilities and required tools.
+* **Skill Registry**: Handles deterministic registration, lookup by capability, finding by tool, and removing registered skills.
+
+## TOOL ARCHITECTURE
+
+* **Tool Abstraction (`src/core/skill.ts` - `ExecutableTool`)**: Defines a robust schema-validated interface carrying `inputSchema`, `outputSchema`, `capabilities`, `riskLevel`, and `permissions` descriptors.
+* **Default Safe Tools**: Houses 5 pure, deterministic safe tools: `text.transform`, `data.inspect`, `workflow.validate`, `json.parse`, and `web.search`.
+* **Tool Registry**: Manages registration, uniqueness, and capability lookups.
+* **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema verification, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
+
 ---
 
 ## CHANGE HISTORY
+
+### Prompt 4/10
+Date: 2026-08-04
+Summary: Designed and implemented a robust Skills + Tools system, including Skill/Tool abstractions, registrations catalogs, schema validation, and secure brokers.
+Files changed:
+- `src/core/skill.ts` (new file with Skills + Tools frameworks and implementations)
+- `src/core/agent.ts` (extended default agents to declare skills/tools)
+- `tests/skills_and_tools.test.ts` (new skills/tools test suite)
+- `docs/AI-OS-PROJECT-STATE.md` (updated with Skill and Tool Architecture)
+New capabilities:
+- **Modular Skills Layer**: Explicit capability abstraction and registries that define what a skill does, what tools it requires, and who can call it.
+- **Secure, Schema-Validated Tools**: Enforces pre-execution input schema checking, risk limits (high-risk approval integration), and fine-grained permissions gating (`workspace.read`, `workspace.write`, etc.).
+Tests:
+- Added 5 unit test blocks in `tests/skills_and_tools.test.ts` testing registries, duplicate rejections, schema validation failures, missing permission denials, and high-risk approval blocks. Passed 100% cleanly.
+Architecture decisions:
+- Segregated Skills & Tools into `src/core/skill.ts` to keep the core codebase detached from individual operational side effects.
+- Added strict schema checking at the `ToolExecutionBroker` boundary to protect the workflow state from corrupted tool outcomes.
 
 ### Prompt 3/10
 Date: 2026-08-04
