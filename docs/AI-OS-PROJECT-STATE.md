@@ -163,6 +163,27 @@ To build a fully trusted, private-first multi-agent operating system that allows
 
 ## CHANGE HISTORY
 
+### Prompt 11/10 Change Log
+* **Date**: 2026-08-04
+* **Summary**: Built the beautiful, polished AI OS Public Website / Download Portal, establishing responsive dark premium aesthetics, an interactive circular JARVIS Selector, reproducible local guides, and static links verification.
+* **Files changed**:
+  - `website/index.html` (the primary website layout structure)
+  - `website/styles.css` (custom responsive styling & keyframe rotations)
+  - `website/app.js` (interactive modes selector client script)
+  - `website/releases.json` (downloadable target releases configuration file)
+  - `tests/website_links.test.ts` (website layout links verification test suite)
+  - `docs/AI-OS-PROJECT-STATE.md` (permanent technical memory update)
+* **Website Sections & Components**:
+  - **Home / Hero**: High-fidelity dark premium visual background with glowing central accents presenting AI OS as a local-first, private AI operating environment.
+  - **Meet JARVIS (Interactive Dial)**: Custom SVG circular selector with 8 spherical nodes representing strictly the implemented JARVIS Modes (`GENERAL`, `AUTOMATION`, `DEVELOPMENT`, `RESEARCH`, `COMMUNICATION`, `FILES`, `SYSTEM`, `PROJECT`). Clicking nodes dynamically alters badge colors, lists preferred agents/skills/tools, and updates contextual recommendations.
+  - **Modular OS Capabilities**: Displays details for Core Executions, Safe Tools Brokers, Memory Store Classifications, and Redaction Filters.
+  - **Ecosystem / Hugging Face**: Detailed provider grid showcasing OpenAI, Gemini, Anthropic, Ollama, and Hugging Face Hub integration channels.
+  - **Blueprint / Flow**: High-level execution flow tracking user request intakes down to DAG validations, Model routing, and SHA-256 integrity audits.
+  - **Download Center / Quick Start**: Real installer targets with download configurations mapping, alongside reproducible copyable terminal commands matching exact commands in `package.json`.
+  - **Status Roadmap Matrix**: Honest table separating fully integrated modules from planned milestones.
+* **Tests**:
+  - Created targeted tests inside `tests/website_links.test.ts` asserting index script loadings, styles setups, all 8 modes catalog mappings, and releases targets. Passed 100% cleanly.
+
 ### Prompt 10/10 Change Log
 * **Date**: 2026-08-04
 * **Summary**: Verified complete AI OS integration, connected JARVIS as the central coordinator, structured E2E coverage for 10 distinct scenarios, and validated final system security readiness.
