@@ -146,7 +146,7 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Tool Abstraction (`src/core/skill.ts` - `ExecutableTool`)**: Defines a robust schema-validated interface carrying `inputSchema`, `outputSchema`, `capabilities`, `riskLevel`, and `permissions` descriptors.
 * **Default Safe Tools**: Houses 5 pure, deterministic safe tools: `text.transform`, `data.inspect`, `workflow.validate`, `json.parse`, and `web.search`.
 * **Tool Registry**: Manages registration, uniqueness, and capability lookups.
-* **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema verification, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
+* **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema checking, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
 
 ## PLUGIN ARCHITECTURE
 
@@ -162,6 +162,42 @@ To build a fully trusted, private-first multi-agent operating system that allows
 ---
 
 ## CHANGE HISTORY
+
+### Prompt 7/10 Change Log
+* **Date**: 2026-08-04
+* **Summary**: Implemented JARVIS Personal Intelligence, Memory, Learning, Recommendation Engine, and Mode Manager systems.
+* **Files changed**:
+  - `src/core/memory.ts` (new Memory System)
+  - `src/core/learning.ts` (new Learning Layer)
+  - `src/core/jarvisMode.ts` (new Mode Manager)
+  - `src/core/recommendation.ts` (new Recommendation Engine)
+  - `tests/jarvis_system.test.ts` (new unit tests)
+  - `docs/AI-OS-PROJECT-STATE.md` (updated project state documentation)
+* **Memory Architecture**:
+  - `MemoryEntry` model capturing ID, type (`USER_PREFERENCE`, `IMPORTANT_FACT`, etc.), content, source, confidence levels, scope, tags, and calculated importance score.
+  - `MemoryStore` providing safe load/save persistence via atomic `writeJsonAtomic` and `readJsonStrict`, content keyword search, filtered retrieval, and strict credential/secret gating rules.
+* **Learning Architecture**:
+  - `LearningLayer` capturing user correction feedbacks (accepted, rejected, modified, ignored) and model routing preferences.
+  - Generates model success-rate statistics per task-type.
+  - Enforces strict safety sanitization to block secret keywords from being recorded as learned signals.
+* **Recommendation Architecture**:
+  - `RecommendationEngine` providing context-dependent, explainable suggestions for skills, tools, models, and workflows.
+  - Respects active modes, Model Router policy gates, privacy constraints (restricting candidates strictly to local models in `LOCAL_ONLY` mode), and active account quotas.
+* **JARVIS Modes**:
+  - `ModeManager` housing 8 active modes: `GENERAL`, `AUTOMATION`, `DEVELOPMENT`, `RESEARCH`, `COMMUNICATION`, `FILES`, `SYSTEM`, and `PROJECT`.
+  - Swapping active modes alters context permissions boundaries, preferred agents, tools, skills, and recommended workflows.
+* **Security**:
+  - Strict input sanitization via `redactSecrets` filters both Memory and Learning store operations.
+  - Fail-closed blocks explicitly reject memory creation or correction recordings if credentials, API keys, or raw passwords are detected.
+* **Audit**:
+  - Personal memory and learning actions are fully designed to register operational traces, metadata, and feedbacks, bypassing no governance controls.
+* **Tests**:
+  - 4 targeted test suites implemented in `tests/jarvis_system.test.ts` verifying CRUD operations, relevance retrieval, secret gating, correction recording, model ranking, mode switching, and constraint-based recommendation filters. Passed 100% cleanly.
+* **Known Limitations**:
+  - Full JARVIS blue circular UI is unbuilt (out of scope, planned for later).
+* **Future Extension Points**:
+  - Integrating `RecommendationEngine` and `ModeManager` directly with `appService.ts` to surface recommendations on the desktop renderer.
+  - Hooking `LearningLayer` directly inside `WorkflowExecutor`'s completion cycles to automatically record execution performance signals.
 
 ### Prompt 5/10
 Date: 2026-08-04
