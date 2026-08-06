@@ -7,7 +7,7 @@
   "use strict";
 
   const GROUPS = [
-    { id: "overview", screens: ["dashboard"] },
+    { id: "overview", screens: ["dashboard", "jarvis"] },
     { id: "workspace", screens: ["tasks", "agents", "command"] },
     { id: "infrastructure", screens: ["providers", "accounts", "models", "quota", "local-models"] },
     { id: "observability", screens: ["monitor", "graph", "audit", "memory", "failures"] },
@@ -25,6 +25,7 @@
 
   const SCREEN_MODES = {
     dashboard: "normal",
+    jarvis: "normal",
     tasks: "normal",
     agents: "normal",
     command: "normal",

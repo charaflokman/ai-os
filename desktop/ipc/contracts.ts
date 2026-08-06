@@ -121,6 +121,15 @@ export const OPERATIONS = [
   "workflow:cancel",
   "task:events",
   "task:stats",
+  "jarvis.getMode",
+  "jarvis.switchMode",
+  "jarvis.listModes",
+  "jarvis.getRecommendations",
+  "jarvis.listMemories",
+  "jarvis.addMemory",
+  "jarvis.deleteMemory",
+  "jarvis.listLearnings",
+  "jarvis.discoverHfModels",
 ] as const;
 
 export type Operation = (typeof OPERATIONS)[number];
@@ -568,4 +577,61 @@ export interface SetupSaveView {
   completed: boolean;
   storage: SetupStorageBackend;
   providers: SetupProviderView[];
+}
+
+/* ------------------------------------------------------------------ */
+/* JARVIS Desktop views (never contain secret material)               */
+/* ------------------------------------------------------------------ */
+
+export interface JarvisModeView {
+  id: string;
+  name: string;
+  description: string;
+  preferredAgents: string[];
+  preferredSkills: string[];
+  preferredTools: string[];
+  preferredWorkflows: string[];
+  permissions: string[];
+  isActive: boolean;
+}
+
+export interface RecommendationView {
+  id: string;
+  entityId: string;
+  entityKind: string;
+  text: string;
+  explanations: string[];
+  score: number;
+}
+
+export interface MemoryViewEntry {
+  id: string;
+  type: string;
+  content: string;
+  source: string;
+  confidence: string;
+  createdAt: string;
+  updatedAt: string;
+  importance: number;
+  tags: string[];
+  scope: string;
+}
+
+export interface LearningViewEntry {
+  type: "feedback" | "signal" | "routing";
+  entityId: string;
+  entityKind: string;
+  text: string;
+  timestamp: string;
+}
+
+export interface HfModelView {
+  modelId: string;
+  displayName: string;
+  inferenceProvider: string;
+  capabilities: string[];
+  contextWindow: number;
+  inputCostPerMillion: number;
+  outputCostPerMillion: number;
+  available: boolean;
 }

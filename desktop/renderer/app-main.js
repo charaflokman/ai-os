@@ -256,6 +256,7 @@
 
   const ICON_BY_SCREEN = {
     dashboard: "dashboard",
+    jarvis: "shield",
     tasks: "tasks",
     agents: "agents",
     command: "command",
@@ -343,6 +344,7 @@
       case "failures": return renderFailures(seq);
       case "doctor": return renderDoctor(seq);
       case "settings": return renderSettings(seq);
+      case "jarvis": return renderJarvis(seq);
       default: return Promise.resolve();
     }
   }

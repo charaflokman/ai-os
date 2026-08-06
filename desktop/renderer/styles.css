@@ -1420,3 +1420,205 @@ html[dir="rtl"] .quota-fill { transform-origin: 100% 50%; }
 .error-box { animation: shake 240ms ease; }
 .banner:not(.hidden) { animation: flash-in 160ms ease; }
 .chip { animation: pop-in 120ms ease backwards; }
+
+/* JARVIS Specific UI Styles */
+.jarvis-container {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+.jarvis-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.jarvis-right-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.jarvis-mode-card {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+.jarvis-circle-dial {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, var(--panel-2) 40%, var(--bg) 100%);
+  margin: var(--space-3) 0;
+  box-shadow: var(--shadow-2);
+}
+.jarvis-circle-core {
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 2px solid var(--accent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-text);
+  font-weight: bold;
+  font-size: 14px;
+  box-shadow: 0 0 16px var(--accent-soft);
+}
+.jarvis-circle-mode-btn {
+  position: absolute;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--panel-3);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+.jarvis-circle-mode-btn:hover {
+  background: var(--accent);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 10px var(--accent-soft);
+}
+.jarvis-circle-mode-btn.active {
+  background: var(--accent);
+  color: var(--text);
+  border-color: var(--accent);
+  box-shadow: 0 0 12px var(--accent);
+}
+.jarvis-panel {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.jarvis-panel-title {
+  font-size: 14px;
+  font-weight: bold;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: var(--space-2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.recommendation-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  transition: all 0.2s ease;
+}
+.recommendation-card:hover {
+  border-color: var(--accent);
+}
+.recommendation-score {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  align-self: flex-start;
+}
+.recommendation-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-inline-start: var(--space-3);
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.jarvis-memory-item {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  border-radius: var(--radius-sm);
+  padding: var(--space-3);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-2);
+}
+.jarvis-add-memory-row {
+  display: flex;
+  gap: var(--space-2);
+}
+.jarvis-add-memory-row input {
+  flex: 1;
+}
+.learning-log-item {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: var(--panel);
+  border-left: 2px solid var(--border);
+  padding: var(--space-2);
+  border-radius: var(--radius-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.learning-log-item.feedback {
+  border-left-color: var(--accent);
+}
+.learning-log-item.signal {
+  border-left-color: var(--ok);
+}
+.learning-log-item.routing {
+  border-left-color: var(--warn);
+}
+.privacy-indicator-pill {
+  font-size: 11px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  font-weight: bold;
+}
+.privacy-indicator-pill.local {
+  background: var(--ok-soft);
+  color: var(--ok);
+  border: 1px solid var(--ok);
+}
+.privacy-indicator-pill.cloud {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+.automations-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+.automation-card {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}

@@ -223,6 +223,58 @@ export function validateParams(operation: Operation, params: unknown): Record<st
     }
     case "task:stats":
       return {};
+    case "jarvis.getMode":
+    case "jarvis.listModes":
+    case "jarvis.listMemories":
+    case "jarvis.listLearnings":
+      return {};
+    case "jarvis.switchMode": {
+      const modeId = checkString(params.modeId, "modeId", LIMITS.agentId);
+      if (modeId === undefined || modeId.trim().length === 0) fail("modeId is required");
+      return { modeId: modeId.trim() };
+    }
+    case "jarvis.getRecommendations": {
+      const out: Record<string, unknown> = {};
+      if (params.taskType !== undefined) out.taskType = checkString(params.taskType, "taskType", LIMITS.agentId);
+      if (params.requiredCapabilities !== undefined) out.requiredCapabilities = checkStringArrayBounded(params.requiredCapabilities, "requiredCapabilities");
+      if (params.privacyLevel !== undefined) {
+        if (params.privacyLevel !== "LOCAL_ONLY" && params.privacyLevel !== "STANDARD") fail("invalid privacyLevel");
+        out.privacyLevel = params.privacyLevel;
+      }
+      if (params.estimatedTokens !== undefined) out.estimatedTokens = checkPositiveInt(params.estimatedTokens, "estimatedTokens");
+      return out;
+    }
+    case "jarvis.addMemory": {
+      const type = checkString(params.type, "type", LIMITS.agentId);
+      if (!type) fail("type is required");
+      const content = checkString(params.content, "content", LIMITS.objective);
+      if (!content || content.trim().length === 0) fail("content is required");
+      const source = checkString(params.source, "source", LIMITS.agentId);
+      if (!source) fail("source is required");
+      const confidence = checkString(params.confidence, "confidence", LIMITS.agentId);
+      if (!confidence) fail("confidence is required");
+      const scope = checkString(params.scope, "scope", LIMITS.agentId);
+      if (!scope) fail("scope is required");
+      const tags = checkStringArrayBounded(params.tags, "tags");
+      return {
+        type: type.trim(),
+        content: content.trim(),
+        source: source.trim(),
+        confidence: confidence.trim(),
+        scope: scope.trim(),
+        tags: tags ?? [],
+      };
+    }
+    case "jarvis.deleteMemory": {
+      const id = checkString(params.id, "id", LIMITS.agentId);
+      if (id === undefined || !id.startsWith("mem_")) fail("invalid memory ID");
+      return { id };
+    }
+    case "jarvis.discoverHfModels": {
+      const out: Record<string, unknown> = {};
+      if (params.query !== undefined) out.query = checkString(params.query, "query", LIMITS.agentId);
+      return out;
+    }
     default:
       fail(`unsupported operation: ${operation}`);
   }
@@ -398,4 +450,13 @@ const ALLOWED_FIELDS: Record<Operation, Set<string>> = {
   "workflow:cancel": new Set(["workflowId"]),
   "task:events": new Set(["taskId"]),
   "task:stats": new Set([]),
+  "jarvis.getMode": new Set([]),
+  "jarvis.switchMode": new Set(["modeId"]),
+  "jarvis.listModes": new Set([]),
+  "jarvis.getRecommendations": new Set(["taskType", "requiredCapabilities", "privacyLevel", "estimatedTokens"]),
+  "jarvis.listMemories": new Set([]),
+  "jarvis.addMemory": new Set(["type", "content", "source", "confidence", "scope", "tags"]),
+  "jarvis.deleteMemory": new Set(["id"]),
+  "jarvis.listLearnings": new Set([]),
+  "jarvis.discoverHfModels": new Set(["query"]),
 };

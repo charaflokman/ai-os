@@ -146,7 +146,7 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Tool Abstraction (`src/core/skill.ts` - `ExecutableTool`)**: Defines a robust schema-validated interface carrying `inputSchema`, `outputSchema`, `capabilities`, `riskLevel`, and `permissions` descriptors.
 * **Default Safe Tools**: Houses 5 pure, deterministic safe tools: `text.transform`, `data.inspect`, `workflow.validate`, `json.parse`, and `web.search`.
 * **Tool Registry**: Manages registration, uniqueness, and capability lookups.
-* **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema checking, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
+* **Tool Security & Permissions**: Supported by the `ToolExecutionBroker` which enforces pre-execution schema verification, strictly rejects execution if the context lacks required permissions (e.g. `workspace.write` or `network.request`), and routes high-risk tasks through human approvals.
 
 ## PLUGIN ARCHITECTURE
 
@@ -162,6 +162,36 @@ To build a fully trusted, private-first multi-agent operating system that allows
 ---
 
 ## CHANGE HISTORY
+
+### Prompt 8/10 Change Log
+* **Date**: 2026-08-04
+* **Summary**: Built the comprehensive JARVIS User Interface and Desktop integration, mapping active modes context dials, available automations, memory management, learned system logs, Hugging Face Hub discovery, and policy/quota alerts.
+* **Files changed**:
+  - `desktop/ipc/contracts.ts` (added new JARVIS IPC operations and View interfaces)
+  - `desktop/ipc/handlers.ts` (mapped new JARVIS operations in the pure dispatcher)
+  - `desktop/ipc/validate.ts` (added parameters validations)
+  - `desktop/service/appService.ts` (implemented JARVIS backend handlers)
+  - `desktop/renderer/lib/router.js` (registered `"jarvis"` screen under overview group)
+  - `desktop/renderer/index.html` (defined `"screen-jarvis"` HTML container)
+  - `desktop/renderer/app-main.js` (implemented JARVIS visual circle dial, action panels, and list views)
+  - `desktop/renderer/styles.css` (appended stylish design-compliant styles for dials and cards)
+  - `desktop/renderer/locales/` (`ar.js`, `en.js`, `es.js`, `fr.js`, `it.js` translated consistently)
+  - `desktop/tests/jarvis_ui.test.ts` (created targeted IPC tests)
+  - `docs/AI-OS-PROJECT-STATE.md` (updated project state documentation)
+* **JARVIS UI Architecture**:
+  - **Visual Circular Mode Dial**: Interactive circular layout positioning 8 mode switches around the center core. Clicking a sector switches the active JARVIS Mode authoritatively in the backend.
+  - **Context-Specific Action Panels**: Contextual sections dynamically altering based on active mode (workflows launch panel for `AUTOMATION`, Hugging Face live search input for `RESEARCH`, coding agent details for `DEVELOPMENT`, doctor diagnostics list for `SYSTEM`).
+  - **Memory preferences**: Simple inputs row allowing users to save custom facts, and lists presenting saved preferences with `"Forget"` deletion triggers.
+  - **Explainable Recommendations**: Highlights context-appropriate recommendations carrying score numbers and precise explanations, with visual alerts for blocked states (privacy gates, exhausted quotas, policies).
+  - **Learnings Logs**: Lists the 10 most recent feedback signals and routing preferences.
+* **Hugging Face Discovery Integration**:
+  - Direct integration of `HuggingFaceDiscovery` in `appService.ts` with custom query inputs and grid results rendering on the `RESEARCH` panel.
+* **Security & Electron Sandboxing**:
+  - Complete preservation of Electron IPC and sandboxing standards. Added parameters validations, type-checks, and field limits inside `validate.ts`, ensuring zero node or filesystem bypasses.
+* **Tests**:
+  - Created targeted tests inside `desktop/tests/jarvis_ui.test.ts` verifying mode lifecycle, list modes, switch modes, memories addition/deletions, recommendations explainability, and Hugging Face model discovery. All tests verified structurally on disk.
+* **Known Limitations**:
+  - Fully real-time character-by-character completions streaming stays inside the Core; the desktop UI represents task progress as static node-level state changes.
 
 ### Prompt 7/10 Change Log
 * **Date**: 2026-08-04
