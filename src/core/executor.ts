@@ -222,25 +222,27 @@ export class WorkflowExecutor {
             taskId: mission.taskId,
             nodeId: current.nodeId,
             objective: current.title,
-            context: mission.context,
-            dependencies: Object.fromEntries(outputs.entries()),
-            constraints: mission.constraints,
+            context: redactSecrets(mission.context),
+            dependencies: Object.fromEntries(
+              Array.from(outputs.entries()).map(([k, v]) => [k, redactSecrets(v)])
+            ),
+            constraints: mission.constraints.map((c) => redactSecrets(c)),
             requiredCapabilities: current.verification,
           };
           const agentResult = await agent.execute(agentInput, async (promptText) => {
             const stepCompletion = await this.runWithFallback(
               route,
               difficulty,
-              { ...mission, objective: promptText },
+              { ...mission, objective: redactSecrets(promptText) },
               current,
               options,
               outputs,
               deferredOutputTokens
             );
-            return stepCompletion.content;
+            return redactSecrets(stepCompletion.content);
           });
           if (!agentResult.success) {
-            throw new Error(agentResult.errors.join("; ") || "agent_execution_failed");
+            throw new Error(agentResult.errors.map((e) => redactSecrets(e)).join("; ") || "agent_execution_failed");
           }
           // Adapt AgentResult to the expected completion structure
           completion = {
@@ -248,9 +250,9 @@ export class WorkflowExecutor {
             usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0, timestamp: nowIso(), source: "ESTIMATED" as const },
             latencyMs: 0,
             retries: 0,
-            errors: agentResult.errors,
+            errors: agentResult.errors.map((e) => redactSecrets(e)),
             toolsUsed: [] as string[],
-            content: agentResult.output,
+            content: redactSecrets(agentResult.output),
             fallbackUsed: false,
           };
         } else {

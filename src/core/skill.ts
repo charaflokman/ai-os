@@ -270,6 +270,19 @@ export interface ExecutionContext {
   auditTrail?: { append: (event: any) => Promise<void> };
 }
 
+export const SYSTEM_ALLOWED_PERMISSIONS = [
+  "workspace.read",
+  "workspace.write",
+  "network.request",
+  "filesystem",
+  "network",
+  "process",
+  "credentials",
+  "memory",
+  "external_agent",
+  "automation"
+] as const;
+
 export class ToolExecutionBroker {
   private readonly toolRegistry: ExecutableToolRegistry;
 
@@ -281,6 +294,14 @@ export class ToolExecutionBroker {
     const tool = this.toolRegistry.getTool(toolId);
     if (!tool) {
       return { success: false, output: "", error: `tool_not_found:${toolId}`, metadata: {} };
+    }
+
+    // Security Gate: Check for unsupported privilege escalation permissions
+    for (const perm of tool.permissions) {
+      if (!SYSTEM_ALLOWED_PERMISSIONS.includes(perm as any)) {
+        const errorMsg = `security_block: Tool "${toolId}" requested unsupported permission "${perm}" and is rejected.`;
+        return { success: false, output: "", error: errorMsg, metadata: {} };
+      }
     }
 
     // 1. Audit start

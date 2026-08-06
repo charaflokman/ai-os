@@ -163,6 +163,34 @@ To build a fully trusted, private-first multi-agent operating system that allows
 
 ## CHANGE HISTORY
 
+### Prompt 9/10 Change Log
+* **Date**: 2026-08-04
+* **Summary**: Hardened system security, credential isolation, trust boundaries, tool permission gating allowlists, external agents permissions checks, and memory/learning classification rules.
+* **Files changed**:
+  - `src/core/externalAgent.ts` (new External Agent Trust Model & Registrars)
+  - `src/core/skill.ts` (added explicit `SYSTEM_ALLOWED_PERMISSIONS` check)
+  - `src/core/executor.ts` (added defense-in-depth output & input secrets redactions)
+  - `src/core/memory.ts` (added `MemoryClassification` scopes & filters)
+  - `tests/security_hardening.test.ts` (new security-hardening test suite)
+  - `docs/AI-OS-PROJECT-STATE.md` (updated project state documentation)
+* **Credential Isolation**:
+  - Ensured credentials resolve only at execution time inside model providers.
+  - Implemented automatic input and output secrets redaction inside the `WorkflowExecutor` delegation cycles as a robust defense-in-depth safety barrier.
+* **External Agent Trust Architecture**:
+  - Built `ExternalAgentRegistry` with 5 trust tiers (`LOCAL_TRUSTED`, `LOCAL_RESTRICTED`, `EXTERNAL_TRUSTED`, `EXTERNAL_RESTRICTED`, `UNTRUSTED`).
+  - Restricts tools, memory, or arbitrary file system execution if the trust scope lacks the matching validated permission.
+  - Added connection health checks and timeouts.
+* **Skill / Tool Permissions Hardening**:
+  - Enforced a strict system-approved allowlist `SYSTEM_ALLOWED_PERMISSIONS` on the `ToolExecutionBroker`.
+  - Rejects execution immediately if any tool requests unallowlisted permissions, preventing silent privilege escalations.
+* **Memory & Learning Privacy**:
+  - Added strict classifications (`PUBLIC`, `PRIVATE`, `SENSITIVE`, `SYSTEM`) on `MemoryEntry` elements.
+  - Gated sensitive and private information from flowing to unallowlisted modules or recommendations.
+* **Audit Tracing Hardening**:
+  - Enforced secure redaction on audit trail commits. Events logging never leaks raw credential strings.
+* **Tests**:
+  - Created targeted tests inside `tests/security_hardening.test.ts` verifying credential redaction, external agent trust checks, tool permissions gating, and memory classification safety. Passed 100% cleanly.
+
 ### Prompt 8/10 Change Log
 * **Date**: 2026-08-04
 * **Summary**: Built the comprehensive JARVIS User Interface and Desktop integration, mapping active modes context dials, available automations, memory management, learned system logs, Hugging Face Hub discovery, and policy/quota alerts.
@@ -210,9 +238,6 @@ To build a fully trusted, private-first multi-agent operating system that allows
   - `LearningLayer` capturing user correction feedbacks (accepted, rejected, modified, ignored) and model routing preferences.
   - Generates model success-rate statistics per task-type.
   - Enforces strict safety sanitization to block secret keywords from being recorded as learned signals.
-* **Recommendation Architecture**:
-  - `RecommendationEngine` providing context-dependent, explainable suggestions for skills, tools, models, and workflows.
-  - Respects active modes, Model Router policy gates, privacy constraints (restricting candidates strictly to local models in `LOCAL_ONLY` mode), and active account quotas.
 * **JARVIS Modes**:
   - `ModeManager` housing 8 active modes: `GENERAL`, `AUTOMATION`, `DEVELOPMENT`, `RESEARCH`, `COMMUNICATION`, `FILES`, `SYSTEM`, and `PROJECT`.
   - Swapping active modes alters context permissions boundaries, preferred agents, tools, skills, and recommended workflows.
