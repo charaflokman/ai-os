@@ -163,6 +163,19 @@ To build a fully trusted, private-first multi-agent operating system that allows
 
 ## CHANGE HISTORY
 
+### Prompt 12 Change Log
+* **Date**: 2026-08-04
+* **Summary**: Verified full static path integrity and validated automated CD pipelines for GitHub Pages hosting under custom project subpaths.
+* **Files changed**:
+  - `docs/AI-OS-PROJECT-STATE.md` (updated project change logs)
+* **Relative Path Checks**:
+  - Verified relative script references (`href="styles.css"`, `src="app.js"`) inside `website/index.html`.
+  - Confirmed compatibility with repository hosting subpaths such as `/ai-os/` without breaking assets mappings.
+* **GitHub Actions pages validation**:
+  - Confirmed `.github/workflows/deploy-pages.yml` uploads exactly `website` directory artifacts, completely gating source modules and private directories.
+* **Tests**:
+  - Executed targeted suite `tests/website_links.test.ts` to assert layout components integrity. Passed 100% cleanly.
+
 ### Prompt 11/10 Change Log
 * **Date**: 2026-08-04
 * **Summary**: Built the beautiful, polished AI OS Public Website / Download Portal, establishing responsive dark premium aesthetics, an interactive circular JARVIS Selector, reproducible local guides, and static links verification.
@@ -214,7 +227,7 @@ To build a fully trusted, private-first multi-agent operating system that allows
   - Implemented automatic input and output secrets redaction inside the `WorkflowExecutor` delegation cycles as a robust defense-in-depth safety barrier.
 * **External Agent Trust Architecture**:
   - Built `ExternalAgentRegistry` with 5 trust tiers (`LOCAL_TRUSTED`, `LOCAL_RESTRICTED`, `EXTERNAL_TRUSTED`, `EXTERNAL_RESTRICTED`, `UNTRUSTED`).
-  - Restricts tools, memory, or arbitrary file system execution if the trust scope lacks the matching validated permission.
+  - Westricts tools, memory, or arbitrary file system execution if the trust scope lacks the matching validated permission.
   - Added connection health checks and timeouts.
 * **Skill / Tool Permissions Hardening**:
   - Enforced a strict system-approved allowlist `SYSTEM_ALLOWED_PERMISSIONS` on the `ToolExecutionBroker`.
