@@ -1,4 +1,4 @@
-/* AI OS Desktop — English locale (source of truth).
+/* Amadeus Desktop — English locale (source of truth).
  * Every key defined here MUST exist in ar/fr/es/it with the same set.
  */
 (function (global) {
@@ -7,7 +7,7 @@
   global.AIOS_LOCALES.en = {
     "lang.name": "English",
     "lang.code": "en",
-    "app.name": "AI OS Desktop",
+    "app.name": "Amadeus",
 
     "common.refresh": "Refresh",
     "common.loading": "Loading…",
@@ -102,7 +102,7 @@
     "nav.failures": "Failures",
     "nav.doctor": "Doctor",
     "nav.settings": "Settings",
-    "dashboard.subtitle": "Live overview of the AI OS runtime.",
+    "dashboard.subtitle": "Live overview of the Amadeus runtime.",
     "command.subtitle": "Give works through the Core orchestrator — the UI never orchestrates.",
 
     "topbar.healthy": "System healthy",
@@ -126,7 +126,7 @@
     "dash.recent": "Recent activity",
     "dash.providerHealth": "Provider health",
     "dash.agents": "Active agents",
-    "dash.noRecent": "No recent activity yet. Use the Command Center to give AI OS work.",
+    "dash.noRecent": "No recent activity yet. Use the Command Center to give Amadeus work.",
     "dash.noAgents": "No active executions.",
     "dash.providersUp": "of providers available",
     "dash.accountsEnabled": "accounts enabled",
@@ -146,8 +146,8 @@
     "dash.localModels": "Local models",
 
     "cmd.title": "Command Center",
-    "cmd.subtitle": "Give AI OS work. Execution runs through the Core orchestrator — the UI never orchestrates.",
-    "cmd.prompt": "What do you want AI OS to do?",
+    "cmd.subtitle": "Give Amadeus work. Execution runs through the Core orchestrator — the UI never orchestrates.",
+    "cmd.prompt": "What do you want Amadeus to do?",
     "cmd.promptPlaceholder": "Describe the objective, the required output, and any constraints…",
     "cmd.successCriteria": "Success criteria (one per line)",
     "cmd.context": "Context",
@@ -179,7 +179,7 @@
     "cmd.cap.approvals": "Approval gate",
     "cmd.cap.cancellation": "Cancellation",
     "cmd.cap.routing": "Route / model override",
-    "cmd.questions": "AI OS needs more information:",
+    "cmd.questions": "Amadeus needs more information:",
     "cmd.taskCreated": "Mission created",
     "cmd.taskRunning": "Task is running",
     "cmd.taskCompleted": "Task completed",
@@ -298,7 +298,7 @@
     "accounts.title": "AI Accounts",
     "accounts.subtitle": "Credentials & provider accounts. Status is reported by the Core; secrets never reach the interface.",
     "accounts.securityNote": "Security: this interface never receives, displays or stores secret material. Keys are read by the Core from the standard mechanisms (environment variables, the OS secret store, or OAuth registration).",
-    "accounts.envHint": "To configure: set the environment variable at the OS level, then restart AI OS Desktop. The Core picks it up on startup — no secret is ever written by this app.",
+    "accounts.envHint": "To configure: set the environment variable at the OS level, then restart Amadeus Desktop. The Core picks it up on startup — no secret is ever written by this app.",
     "accounts.oauthHint": "OAuth accounts are registered through the existing Core account mechanisms.",
     "accounts.provider": "Provider",
     "accounts.identifier": "Account",
@@ -501,7 +501,7 @@
     "settings.limitation.secrets": "Secrets are never displayed, stored or transmitted by this interface.",
     "settings.providers": "Provider API keys",
 
-    "setup.title": "Welcome to AI OS",
+    "setup.title": "Welcome to Amadeus",
     "setup.subtitle": "Configure the AI providers you want to use. Keys stay on this device and are never transmitted anywhere else.",
     "setup.privacy": "API keys are stored encrypted on this device and used only to authenticate with the selected provider. They are never displayed, logged or transmitted to any other server.",
     "setup.storage.dpapi": "Keys are encrypted with Windows DPAPI and stored under the workspace .ai-os directory.",

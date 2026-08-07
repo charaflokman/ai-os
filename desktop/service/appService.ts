@@ -68,7 +68,7 @@ import {
   type TaskStatsView,
 } from "../ipc/contracts.ts";
 
-const APP_NAME = "AI OS Desktop";
+const APP_NAME = "Amadeus";
 const TRACE_TAIL = 60;
 
 /* ------------------------------------------------------------------ */

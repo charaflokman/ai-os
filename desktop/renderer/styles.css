@@ -1,27 +1,27 @@
-/* AI OS Desktop — Control Center design system.
+/* Amadeus Desktop — Redesigned visual design system.
  *
- * Design language: "precision instrument".
- * Dark-first, deep slate surfaces, restrained single accent, hairline
- * borders, no gradients, no glassmorphism, no decorative AI graphics.
+ * Design language: "Intelligent Workstation".
+ * Premium dark space sapphire, sophisticated slate, calm contrast typography,
+ * hairline borders, restrained visual depth.
  * Every rule uses logical properties so RTL/LTR mirror correctly.
  * All motion is optional and disabled under prefers-reduced-motion.
  */
 
 :root {
-  --bg: #10131A;
-  --bg-elevated: #171C26;
-  --panel: #1A202C;
-  --panel-2: #222A39;
-  --panel-3: #2C3650;
-  --border: #262E3D;
-  --border-strong: #36415C;
-  --text: #E8ECF4;
-  --text-muted: #9AA6BC;
-  --text-faint: #66738C;
-  --accent: #6366F1;
-  --accent-soft: rgba(99, 102, 241, 0.14);
-  --accent-border: rgba(99, 102, 241, 0.32);
-  --accent-text: #A5B4FC;
+  --bg: #090C13;
+  --bg-elevated: #111622;
+  --panel: #161C2D;
+  --panel-2: #1E263D;
+  --panel-3: #2A3454;
+  --border: #202A42;
+  --border-strong: #303D5C;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --text-faint: #64748B;
+  --accent: #2563EB;
+  --accent-soft: rgba(37, 99, 235, 0.14);
+  --accent-border: rgba(37, 99, 235, 0.32);
+  --accent-text: #60A5FA;
   --ok: #34D399;
   --ok-soft: rgba(52, 211, 153, 0.14);
   --warn: #FBBF24;

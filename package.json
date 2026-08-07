@@ -1,11 +1,12 @@
 {
-  "name": "ai-os",
-  "version": "0.1.0",
+  "name": "amadeus",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
-  "description": "Local-first, policy-aware multi-agent AI OS core and CLI: routing, quota, reliability, security, and real provider adapters (Gemini, Anthropic, OpenAI, OpenRouter, Ollama) with honest UNVERIFIED live status until credentials are configured.",
+  "description": "Amadeus: Local-first, policy-aware multi-agent AI Operating System core and CLI with secure JARVIS orchestration and premium desktop workspace integration.",
   "bin": {
-    "ai-os": "./src/cli/index.ts"
+    "ai-os": "./src/cli/index.ts",
+    "amadeus": "./src/cli/index.ts"
   },
   "main": "desktop/main.ts",
   "scripts": {
@@ -26,8 +27,8 @@
     "desktop:dev": "electron .",
     "desktop:smoke": "electron . --smoke",
     "desktop:icon": "node scripts/make-ai-os-icon.mjs",
-    "desktop:package": "npm run desktop:icon && electron-packager . AI-OS-Desktop --platform=win32 --arch=x64 --out=dist --overwrite --icon=desktop/assets/ai-os.ico --ignore=\"^/desktop/tests\" --ignore=\"^/tests\" --ignore=\"^/docs\" --ignore=\"^/.research\" --ignore=\"^/workspace\" --ignore=\"^/private\" --ignore=\"^/dist\" --ignore=\"^/\\.git\" --electron-version=43.2.0",
-    "desktop:package:smoke": "npm run desktop:package && set AIOS_ROOT=%TEMP%\\aios_pkg_smoke&& .\\dist\\AI-OS-Desktop-win32-x64\\AI-OS-Desktop.exe --smoke"
+    "desktop:package": "npm run desktop:icon && electron-packager . Amadeus --platform=win32 --arch=x64 --out=dist --overwrite --icon=desktop/assets/ai-os.ico --ignore=\"^/desktop/tests\" --ignore=\"^/tests\" --ignore=\"^/docs\" --ignore=\"^/.research\" --ignore=\"^/workspace\" --ignore=\"^/private\" --ignore=\"^/dist\" --ignore=\"^/\\.git\" --electron-version=43.2.0",
+    "desktop:package:smoke": "npm run desktop:package && set AIOS_ROOT=%TEMP%\\aios_pkg_smoke&& .\\dist\\Amadeus-win32-x64\\Amadeus.exe --smoke"
   },
   "engines": {
     "node": ">=24.0.0"

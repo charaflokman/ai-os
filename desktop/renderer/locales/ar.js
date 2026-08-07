@@ -1,11 +1,11 @@
-/* AI OS Desktop — Arabic locale (RTL). Key set must match en.js exactly. */
+/* Amadeus Desktop — Arabic locale (RTL). Key set must match en.js exactly. */
 (function (global) {
   "use strict";
   global.AIOS_LOCALES = global.AIOS_LOCALES || {};
   global.AIOS_LOCALES.ar = {
     "lang.name": "العربية",
     "lang.code": "ar",
-    "app.name": "AI OS Desktop",
+    "app.name": "Amadeus",
 
     "common.refresh": "تحديث",
     "common.loading": "جارٍ التحميل…",
@@ -100,7 +100,7 @@
     "nav.failures": "الفشل",
     "nav.doctor": "الفحص الطبي",
     "nav.settings": "الإعدادات",
-    "dashboard.subtitle": "نظرة عامة حيّة على بيئة تشغيل AI OS.",
+    "dashboard.subtitle": "نظرة عامة حيّة على بيئة تشغيل Amadeus.",
     "command.subtitle": "أسنِد الأعمال عبر تطبيق سطح المكتب — الواجهة لا تدير سير العمل أبداً.",
 
     "topbar.healthy": "النظام سليم",
@@ -124,7 +124,7 @@
     "dash.recent": "النشاط الأخير",
     "dash.providerHealth": "صحة المزوّدين",
     "dash.agents": "الوكلاء النشطون",
-    "dash.noRecent": "لا يوجد نشاط بعد. استخدم مركز الأوامر لإسناد عمل إلى AI OS.",
+    "dash.noRecent": "لا يوجد نشاط بعد. استخدم مركز الأوامر لإسناد عمل إلى Amadeus.",
     "dash.noAgents": "لا توجد عمليات تنفيذ نشطة.",
     "dash.providersUp": "من المزوّدين متاحون",
     "dash.accountsEnabled": "حساباً مفعّلاً",
@@ -144,8 +144,8 @@
     "dash.localModels": "النماذج المحلية",
 
     "cmd.title": "مركز الأوامر",
-    "cmd.subtitle": "أسند العمل إلى AI OS. التنفيذ يتم عبر النواة — الواجهة لا تدير سير العمل أبداً.",
-    "cmd.prompt": "ماذا تريد أن ينفّذ AI OS؟",
+    "cmd.subtitle": "أسند العمل إلى Amadeus. التنفيذ يتم عبر النواة — الواجهة لا تدير سير العمل أبداً.",
+    "cmd.prompt": "ماذا تريد أن ينفّذ Amadeus؟",
     "cmd.promptPlaceholder": "صف الهدف والمخرجات المطلوبة وأي قيود…",
     "cmd.successCriteria": "معايير النجاح (سطر لكل معيار)",
     "cmd.context": "السياق",
@@ -177,7 +177,7 @@
     "cmd.cap.approvals": "بوابة الموافقات",
     "cmd.cap.cancellation": "الإلغاء",
     "cmd.cap.routing": "تجاوز المسار / النموذج",
-    "cmd.questions": "يحتاج AI OS إلى معلومات إضافية:",
+    "cmd.questions": "يحتاج Amadeus إلى معلومات إضافية:",
     "cmd.taskCreated": "تم إنشاء المهمة",
     "cmd.taskRunning": "المهمة قيد التشغيل",
     "cmd.taskCompleted": "اكتملت المهمة",
@@ -296,7 +296,7 @@
     "accounts.title": "حسابات الذكاء الاصطناعي",
     "accounts.subtitle": "الاعتمادات وحسابات المزوّدين. الحالة تأتي من النواة؛ الأسرار لا تصل إلى الواجهة أبداً.",
     "accounts.securityNote": "الأمان: هذه الواجهة لا تستقبل ولا تعرض ولا تخزن أي مادة سرية. المفاتيح يقرؤها النواة عبر الآليات القياسية (متغيرات البيئة، مخزن أسرار النظام، أو تسجيل OAuth).",
-    "accounts.envHint": "للتكوين: عرّف متغير البيئة على مستوى النظام ثم أعد تشغيل AI OS Desktop. النواة تلتقطه عند الإقلاع — لا يكتب هذا التطبيق أي سر أبداً.",
+    "accounts.envHint": "للتكوين: عرّف متغير البيئة على مستوى النظام ثم أعد تشغيل Amadeus Desktop. النواة تلتقطه عند الإقلاع — لا يكتب هذا التطبيق أي سر أبداً.",
     "accounts.oauthHint": "تُسجَّل حسابات OAuth عبر آليات حسابات النواة الحالية.",
     "accounts.provider": "المزوّد",
     "accounts.identifier": "الحساب",
@@ -499,7 +499,7 @@
     "settings.limitation.secrets": "الأسرار لا تُعرض ولا تُخزن ولا تُرسل عبر هذه الواجهة إطلاقاً.",
     "settings.providers": "مفاتيح API للمزوّدين",
 
-    "setup.title": "مرحباً بك في AI OS",
+    "setup.title": "مرحباً بك في Amadeus",
     "setup.subtitle": "اضبط مزوّدي الذكاء الاصطناعي الذين تريد استخدامها. المفاتيح تبقى على هذا الجهاز ولا تُرسل إلى أي مكان آخر.",
     "setup.privacy": "تُخزَّن مفاتيح API مشفّرة على هذا الجهاز وتُستخدم فقط للمصادقة مع المزوّد المحدد. لا تُعرض ولا تُسجَّل ولا تُرسل إلى أي خادم آخر.",
     "setup.storage.dpapi": "المفاتيح مشفّرة عبر Windows DPAPI وتُخزَّن داخل دليل .ai-os الخاص بمساحة العمل.",

@@ -1,11 +1,11 @@
-/* AI OS Desktop — Spanish locale (LTR). Key set must match en.js exactly. */
+/* Amadeus Desktop — Spanish locale (LTR). Key set must match en.js exactly. */
 (function (global) {
   "use strict";
   global.AIOS_LOCALES = global.AIOS_LOCALES || {};
   global.AIOS_LOCALES.es = {
     "lang.name": "Español",
     "lang.code": "es",
-    "app.name": "AI OS Desktop",
+    "app.name": "Amadeus",
 
     "common.refresh": "Actualizar",
     "common.loading": "Cargando…",
@@ -100,7 +100,7 @@
     "nav.failures": "Fallos",
     "nav.doctor": "Diagnóstico",
     "nav.settings": "Ajustes",
-    "dashboard.subtitle": "Visión general en vivo del entorno AI OS.",
+    "dashboard.subtitle": "Visión general en vivo del entorno Amadeus.",
     "command.subtitle": "Asigne trabajo a través del escritorio — la interfaz nunca orquesta.",
 
     "topbar.healthy": "Sistema saludable",
@@ -124,7 +124,7 @@
     "dash.recent": "Actividad reciente",
     "dash.providerHealth": "Salud de los proveedores",
     "dash.agents": "Agentes activos",
-    "dash.noRecent": "Sin actividad reciente. Usa el Centro de comandos para dar trabajo a AI OS.",
+    "dash.noRecent": "Sin actividad reciente. Usa el Centro de comandos para dar trabajo a Amadeus.",
     "dash.noAgents": "Sin ejecuciones activas.",
     "dash.providersUp": "proveedores disponibles",
     "dash.accountsEnabled": "cuentas habilitadas",
@@ -144,8 +144,8 @@
     "dash.localModels": "Modelos locales",
 
     "cmd.title": "Centro de comandos",
-    "cmd.subtitle": "Da trabajo a AI OS. La ejecución pasa por el orquestador del núcleo — la interfaz nunca orquesta.",
-    "cmd.prompt": "¿Qué quieres que haga AI OS?",
+    "cmd.subtitle": "Da trabajo a Amadeus. La ejecución pasa por el orquestador del núcleo — la interfaz nunca orquesta.",
+    "cmd.prompt": "¿Qué quieres que haga Amadeus?",
     "cmd.promptPlaceholder": "Describe el objetivo, el resultado esperado y las restricciones…",
     "cmd.successCriteria": "Criterios de éxito (uno por línea)",
     "cmd.context": "Contexto",
@@ -177,7 +177,7 @@
     "cmd.cap.approvals": "Puerta de aprobación",
     "cmd.cap.cancellation": "Cancelación",
     "cmd.cap.routing": "Anulación de ruta / modelo",
-    "cmd.questions": "AI OS necesita más información:",
+    "cmd.questions": "Amadeus necesita más información:",
     "cmd.taskCreated": "Misión creada",
     "cmd.taskRunning": "La tarea está en ejecución",
     "cmd.taskCompleted": "Tarea completada",
@@ -296,7 +296,7 @@
     "accounts.title": "Cuentas IA",
     "accounts.subtitle": "Credenciales y cuentas de proveedores. El estado proviene del núcleo; los secretos nunca llegan a la interfaz.",
     "accounts.securityNote": "Seguridad: esta interfaz nunca recibe, muestra ni almacena material secreto. El núcleo lee las claves mediante los mecanismos estándar (variables de entorno, almacén secreto del sistema o registro OAuth).",
-    "accounts.envHint": "Para configurar: define la variable de entorno a nivel del sistema y reinicia AI OS Desktop. El núcleo la detecta al iniciar — esta aplicación nunca escribe secretos.",
+    "accounts.envHint": "Para configurar: define la variable de entorno a nivel del sistema y reinicia Amadeus Desktop. El núcleo la detecta al iniciar — esta aplicación nunca escribe secretos.",
     "accounts.oauthHint": "Las cuentas OAuth se registran mediante los mecanismos de cuentas existentes del núcleo.",
     "accounts.provider": "Proveedor",
     "accounts.identifier": "Cuenta",
@@ -499,7 +499,7 @@
     "settings.limitation.secrets": "Esta interfaz nunca muestra, almacena ni transmite secretos.",
     "settings.providers": "Claves API de los proveedores",
 
-    "setup.title": "Bienvenido a AI OS",
+    "setup.title": "Bienvenido a Amadeus",
     "setup.subtitle": "Configura los proveedores de IA que quieras usar. Las claves permanecen en este dispositivo y no se envían a ningún otro sitio.",
     "setup.privacy": "Las claves API se almacenan cifradas en este dispositivo y solo se usan para autenticarte con el proveedor elegido. Nunca se muestran, registran ni transmiten a otro servidor.",
     "setup.storage.dpapi": "Las claves están cifradas con Windows DPAPI y se almacenan en el directorio .ai-os del espacio de trabajo.",

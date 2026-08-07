@@ -1,5 +1,5 @@
 /**
- * AI OS Desktop — Electron main process.
+ * Amadeus Desktop — Electron main process.
  *
  * Window lifecycle + the only wiring between ipcMain and the pure dispatch
  * table. The renderer is loaded from a local file only. No remote content,
@@ -49,7 +49,7 @@ function createWindow(): void {
     height: 840,
     minWidth: 960,
     minHeight: 640,
-    title: "AI OS Desktop",
+    title: "Amadeus Desktop",
     backgroundColor: "#10141c",
     webPreferences: {
       preload: join(here, "preload.cjs"),
@@ -73,15 +73,15 @@ function createWindow(): void {
         await runSmokeAssertions(mainWindow);
       } catch (error) {
         smokeFailed = true;
-        console.error("AI OS Desktop smoke: FAILED:", error);
+        console.error("Amadeus Desktop smoke: FAILED:", error);
       }
       console.log(smokeFailed
-        ? "AI OS Desktop smoke: FAILED — release gate not satisfied."
-        : "AI OS Desktop smoke: PASS — renderer loaded, IPC surface present, navigation locked, quitting.");
+        ? "Amadeus Desktop smoke: FAILED — release gate not satisfied."
+        : "Amadeus Desktop smoke: PASS — renderer loaded, IPC surface present, navigation locked, quitting.");
       setTimeout(() => app.exit(smokeFailed ? 1 : 0), 400);
     });
     mainWindow.webContents.once("did-fail-load", (_event, code, description) => {
-      console.error(`AI OS Desktop smoke: renderer failed to load (${code}: ${description})`);
+      console.error(`Amadeus Desktop smoke: renderer failed to load (${code}: ${description})`);
       process.exitCode = 1;
       app.quit();
     });
@@ -146,7 +146,7 @@ app.whenReady().then(async () => {
   try {
     await service.start();
   } catch (error) {
-    console.error("AI OS Desktop: failed to start Core:", error);
+    console.error("Amadeus Desktop: failed to start Core:", error);
   }
   registerIpc();
   createWindow();
