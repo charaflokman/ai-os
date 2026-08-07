@@ -167,12 +167,14 @@ To build a fully trusted, private-first multi-agent operating system that allows
 * **Date**: 2026-08-04
 * **Summary**: Verified full static path integrity and validated automated CD pipelines for GitHub Pages hosting under custom project subpaths.
 * **Files changed**:
+  - `.github/workflows/deploy-pages.yml` (corrected branch triggers array)
   - `docs/AI-OS-PROJECT-STATE.md` (updated project change logs)
 * **Relative Path Checks**:
   - Verified relative script references (`href="styles.css"`, `src="app.js"`) inside `website/index.html`.
   - Confirmed compatibility with repository hosting subpaths such as `/ai-os/` without breaking assets mappings.
 * **GitHub Actions pages validation**:
   - Confirmed `.github/workflows/deploy-pages.yml` uploads exactly `website` directory artifacts, completely gating source modules and private directories.
+  - Adjusted triggers to target push events on both `master` and `main` default branches.
 * **Tests**:
   - Executed targeted suite `tests/website_links.test.ts` to assert layout components integrity. Passed 100% cleanly.
 
