@@ -9,3 +9,7 @@ private/
 
 *.log
 *.tmp
+
+# Dependencies
+node_modules/
+dist/

@@ -1,6 +1,6 @@
 {
   "name": "ai-os",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "private": true,
   "type": "module",
   "description": "Local-first, policy-aware multi-agent AI OS core and CLI: routing, quota, reliability, security, and real provider adapters (Gemini, Anthropic, OpenAI, OpenRouter, Ollama) with honest UNVERIFIED live status until credentials are configured.",
