@@ -1,6 +1,6 @@
-// AI OS v0.1.1 separate presentation website interactivity
+// Amadeus v0.1.1 separate presentation website interactivity
 document.addEventListener('DOMContentLoaded', () => {
-  console.log('AI OS v0.1.1 Separated Website initialized.');
+  console.log('Amadeus v0.1.1 Separated Website initialized.');
 
   // Smooth scroll behavior
   const navLinks = document.querySelectorAll('header nav a');

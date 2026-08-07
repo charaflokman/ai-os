@@ -1,11 +1,11 @@
-/* AI OS Desktop — French locale (LTR). Key set must match en.js exactly. */
+/* Amadeus Desktop — French locale (LTR). Key set must match en.js exactly. */
 (function (global) {
   "use strict";
   global.AIOS_LOCALES = global.AIOS_LOCALES || {};
   global.AIOS_LOCALES.fr = {
     "lang.name": "Français",
     "lang.code": "fr",
-    "app.name": "AI OS Desktop",
+    "app.name": "Amadeus",
 
     "common.refresh": "Actualiser",
     "common.loading": "Chargement…",
@@ -100,7 +100,7 @@
     "nav.failures": "Échecs",
     "nav.doctor": "Diagnostic",
     "nav.settings": "Paramètres",
-    "dashboard.subtitle": "Vue d'ensemble en direct de l'environnement AI OS.",
+    "dashboard.subtitle": "Vue d'ensemble en direct de l'environnement Amadeus.",
     "command.subtitle": "Confiez le travail au bureau — l'interface n'orchestre jamais.",
 
     "topbar.healthy": "Système sain",
@@ -124,7 +124,7 @@
     "dash.recent": "Activité récente",
     "dash.providerHealth": "Santé des fournisseurs",
     "dash.agents": "Agents actifs",
-    "dash.noRecent": "Aucune activité récente. Utilisez le centre de commande pour confier du travail à AI OS.",
+    "dash.noRecent": "Aucune activité récente. Utilisez le centre de commande pour confier du travail à Amadeus.",
     "dash.noAgents": "Aucune exécution active.",
     "dash.providersUp": "fournisseurs disponibles",
     "dash.accountsEnabled": "comptes activés",
@@ -144,8 +144,8 @@
     "dash.localModels": "Modèles locaux",
 
     "cmd.title": "Centre de commande",
-    "cmd.subtitle": "Confiez du travail à AI OS. L'exécution passe par l'orchestrateur du noyau — l'interface n'orchestre jamais.",
-    "cmd.prompt": "Que voulez-vous demander à AI OS ?",
+    "cmd.subtitle": "Confiez du travail à Amadeus. L'exécution passe par l'orchestrateur du noyau — l'interface n'orchestre jamais.",
+    "cmd.prompt": "Que voulez-vous demander à Amadeus ?",
     "cmd.promptPlaceholder": "Décrivez l'objectif, le résultat attendu et toute contrainte…",
     "cmd.successCriteria": "Critères de succès (un par ligne)",
     "cmd.context": "Contexte",
@@ -177,7 +177,7 @@
     "cmd.cap.approvals": "Porte d'approbation",
     "cmd.cap.cancellation": "Annulation",
     "cmd.cap.routing": "Surcharge de route / modèle",
-    "cmd.questions": "AI OS a besoin de plus d'informations :",
+    "cmd.questions": "Amadeus a besoin de plus d'informations :",
     "cmd.taskCreated": "Mission créée",
     "cmd.taskRunning": "La tâche est en cours",
     "cmd.taskCompleted": "Tâche terminée",
@@ -296,7 +296,7 @@
     "accounts.title": "Comptes IA",
     "accounts.subtitle": "Informations d'identification et comptes des fournisseurs. L'état provient du noyau ; les secrets n'atteignent jamais l'interface.",
     "accounts.securityNote": "Sécurité : cette interface ne reçoit, n'affiche ni ne stocke jamais de matériel secret. Le noyau lit les clés via les mécanismes standard (variables d'environnement, coffre-fort du système ou enregistrement OAuth).",
-    "accounts.envHint": "Configuration : définissez la variable d'environnement au niveau du système, puis redémarrez AI OS Desktop. Le noyau la détecte au démarrage — cette application n'écrit jamais de secret.",
+    "accounts.envHint": "Configuration : définissez la variable d'environnement au niveau du système, puis redémarrez Amadeus Desktop. Le noyau la détecte au démarrage — cette application n'écrit jamais de secret.",
     "accounts.oauthHint": "Les comptes OAuth sont enregistrés via les mécanismes de comptes existants du noyau.",
     "accounts.provider": "Fournisseur",
     "accounts.identifier": "Compte",
@@ -499,7 +499,7 @@
     "settings.limitation.secrets": "Les secrets ne sont jamais affichés, stockés ni transmis par cette interface.",
     "settings.providers": "Clés API des fournisseurs",
 
-    "setup.title": "Bienvenue sur AI OS",
+    "setup.title": "Bienvenue sur Amadeus",
     "setup.subtitle": "Configurez les fournisseurs d'IA à utiliser. Les clés restent sur cet appareil et ne sont transmises nulle part ailleurs.",
     "setup.privacy": "Les clés API sont stockées chiffrées sur cet appareil et servent uniquement à l'authentification auprès du fournisseur choisi. Elles ne sont jamais affichées, journalisées ni transmises à un autre serveur.",
     "setup.storage.dpapi": "Les clés sont chiffrées avec Windows DPAPI et stockées dans le dossier .ai-os de l'espace de travail.",

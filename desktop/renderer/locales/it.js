@@ -1,11 +1,11 @@
-/* AI OS Desktop — Italian locale (LTR). Key set must match en.js exactly. */
+/* Amadeus Desktop — Italian locale (LTR). Key set must match en.js exactly. */
 (function (global) {
   "use strict";
   global.AIOS_LOCALES = global.AIOS_LOCALES || {};
   global.AIOS_LOCALES.it = {
     "lang.name": "Italiano",
     "lang.code": "it",
-    "app.name": "AI OS Desktop",
+    "app.name": "Amadeus",
 
     "common.refresh": "Aggiorna",
     "common.loading": "Caricamento…",
@@ -100,7 +100,7 @@
     "nav.failures": "Errori",
     "nav.doctor": "Diagnostica",
     "nav.settings": "Impostazioni",
-    "dashboard.subtitle": "Panoramica in diretta dell'ambiente AI OS.",
+    "dashboard.subtitle": "Panoramica in diretta dell'ambiente Amadeus.",
     "command.subtitle": "Affida il lavoro al desktop — l'interfaccia non orchestra mai.",
 
     "topbar.healthy": "Sistema sano",
@@ -124,8 +124,8 @@
     "dash.recent": "Attività recente",
     "dash.providerHealth": "Salute dei fornitori",
     "dash.agents": "Agenti attivi",
-    "dash.noRecent": "Nessuna attività recente. Usa il Centro di comando per affidare lavoro ad AI OS.",
-    "dash.noAgents": "Nessuna esecuzione attiva.",
+    "dash.noRecent": "Nessuna attività recente. Usa il Centro di comando per affidare lavoro ad Amadeus.",
+    "dash.noAgents": "Nessuna esecuzione activa.",
     "dash.providersUp": "fornitori disponibili",
     "dash.accountsEnabled": "account abilitati",
     "dash.workspaceTotal": "attività nell'area di lavoro",
@@ -144,8 +144,8 @@
     "dash.localModels": "Modelli locali",
 
     "cmd.title": "Centro di comando",
-    "cmd.subtitle": "Affida lavoro ad AI OS. L'esecuzione passa dall'orchestratore del Core — l'interfaccia non orchestra mai.",
-    "cmd.prompt": "Cosa vuoi che faccia AI OS?",
+    "cmd.subtitle": "Affida lavoro ad Amadeus. L'esecuzione passa dall'orchestratore del Core — l'interfaccia non orchestra mai.",
+    "cmd.prompt": "Cosa vuoi che faccia Amadeus?",
     "cmd.promptPlaceholder": "Descrivi l'obiettivo, il risultato atteso e i vincoli…",
     "cmd.successCriteria": "Criteri di successo (uno per riga)",
     "cmd.context": "Contesto",
@@ -177,7 +177,7 @@
     "cmd.cap.approvals": "Porta di approvazione",
     "cmd.cap.cancellation": "Annullamento",
     "cmd.cap.routing": "Override di rotta / modello",
-    "cmd.questions": "AI OS ha bisogno di più informazioni:",
+    "cmd.questions": "Amadeus ha bisogno di più informazioni:",
     "cmd.taskCreated": "Missione creata",
     "cmd.taskRunning": "L'attività è in esecuzione",
     "cmd.taskCompleted": "Attività completata",
@@ -296,7 +296,7 @@
     "accounts.title": "Account IA",
     "accounts.subtitle": "Credenziali e account dei fornitori. Lo stato proviene dal Core; i segreti non raggiungono mai l'interfaccia.",
     "accounts.securityNote": "Sicurezza: questa interfaccia non riceve, mostra né memorizza mai materiale segreto. Il Core legge le chiavi tramite i meccanismi standard (variabili d'ambiente, archivio segreti di sistema o registrazione OAuth).",
-    "accounts.envHint": "Per configurare: imposta la variabile d'ambiente a livello di sistema, poi riavvia AI OS Desktop. Il Core la rileva all'avvio — questa app non scrive mai segreti.",
+    "accounts.envHint": "Per configurare: imposta la variabile d'ambiente a livello di sistema, poi riavvia Amadeus Desktop. Il Core la rileva all'avvio — questa app non scrive mai segreti.",
     "accounts.oauthHint": "Gli account OAuth vengono registrati tramite i meccanismi di account esistenti del Core.",
     "accounts.provider": "Fornitore",
     "accounts.identifier": "Account",
@@ -499,8 +499,8 @@
     "settings.limitation.secrets": "Questa interfaccia non mostra, memorizza né trasmette mai segreti.",
     "settings.providers": "Chiavi API dei provider",
 
-    "setup.title": "Benvenuto in AI OS",
-    "setup.subtitle": "Configura i provider IA che vuoi usare. Le chiavi restano su questo dispositivo e non vengono trasmesse altrove.",
+    "setup.title": "Benvenuto in Amadeus",
+    "setup.subtitle": "Configura i provider di IA que vuoi utilizzare. Le chiavi rimangono su questo dispositivo e non vengono trasmesse altrove.",
     "setup.privacy": "Le chiavi API sono memorizzate cifrate su questo dispositivo e servono solo per l'autenticazione presso il provider scelto. Non vengono mai mostrate, registrate né trasmesse ad altri server.",
     "setup.storage.dpapi": "Le chiavi sono cifrate con Windows DPAPI e conservate nella cartella .ai-os dell'area di lavoro.",
     "setup.storage.session": "Nessun archivio sicuro disponibile su questa macchina — le chiavi restano in memoria solo per questa sessione e vanno reinserite dopo un riavvio.",

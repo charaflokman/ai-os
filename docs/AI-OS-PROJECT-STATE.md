@@ -1,18 +1,18 @@
-# AI OS v0.1.1 — PROJECT STATE & ARCHITECTURE REPORT
+# AMADEUS v0.1.1 — PROJECT STATE & ARCHITECTURE REPORT
 
 Last Updated: 2026-08-04
-Release: **v0.1.1 (Onboarding & JARVIS Foundation)**
-Status: **Architecturally Complete, Fully Verified**
+Release: **v0.1.1 (Branding & Redesign)**
+Status: **Branded, Fully Verified**
 
 ---
 
 ## 1. Executive Summary & Product Vision
 
-**AI OS v0.1.1** establishes the local-first, privacy-aware multi-agent operating environment. In this release, we transition from developer-centric tools toward a **JARVIS-First Local AI Desktop Platform**.
+**Amadeus v0.1.1** establishes a technically sophisticated, local-first personal AI operating workstation. In this release, we transition from developer-centric tools toward the fully branded **Amadeus Personal AI Operating System**.
 
-Within this paradigm, **JARVIS** serves as the central operator, assistant, and orchestrator—governing execution, selecting resources, and managing secure embedded browser profiles and system-resource telemetry.
+Within this paradigm, **JARVIS** serves as the central orchestration core—governing execution, selecting models, and managing secure embedded browser profiles and system-resource telemetry.
 
-Every capability in AI OS is anchored in robust security boundaries, policy-aware model routers, and rigorous user-controlled autonomy levels.
+Every capability in Amadeus is anchored in robust security boundaries, policy-aware model routers, and rigorous user-controlled autonomy levels.
 
 ---
 
@@ -27,7 +27,13 @@ The authoritative operational pipeline flows as follows:
                                  │ Interface & Commands
                                  ▼
                   ┌─────────────────────────────┐
-                  │            JARVIS           │
+                  │          AMADEUS            │
+                  │   (Intelligent Desktop)     │
+                  └──────────────┬──────────────┘
+                                 │
+                                 ▼
+                  ┌─────────────────────────────┐
+                  │         JARVIS CORE         │
                   │   (Central Intelligence)    │
                   └──────────────┬──────────────┘
                                  │ Policy / Permission Check
@@ -90,7 +96,7 @@ Avoids subjective claims of intelligence, utilizing a 12-dimensional score matri
 - **Multiple Category Mapping:** Models are classified across multiple categories (e.g., *Architecture, Planning, Coding, Reasoning, Vision, Tool Use, Browser, General Assistant, Fast/Low Latency, Local/Private, Cost Efficient*). Claude-3-5-Sonnet maps to *Coding, Reasoning, Planning, and Tool Use* simultaneously.
 
 ### 3.4. User Profile & Private Behavior Analyzer (`UserBehaviorAnalyzer`)
-Supports local learning of preferred providers, task patterns, and styles to adapt JARVIS output.
+Supports local learning of preferred providers, task patterns, and styles to adapt output.
 - **Fail-closed Privacy:** Strictly requires an explicit opt-in settings flag (`optInLearning: true`). When opted out, no telemetry or behavioral logs are parsed.
 
 ### 3.5. Embedded Browser & Service Connections (`EmbeddedBrowser`)
@@ -114,6 +120,7 @@ Provides adapters translating the existing Core DAG `WorkflowPlan` schema into s
 ## 4. Release v0.1.1 Status Matrix
 
 ### Implemented Foundations
+- [x] **Amadeus Branding & Redesign:** Complete transition of all UI/UX text and styles to the Amadeus Workstation palette.
 - [x] **JARVIS Configuration & Core:** `JarvisConfig` schema and permission gating.
 - [x] **Hardware-aware Bootstrapping:** Hardware detection and safe recommendation default models.
 - [x] **Multi-Category Evaluator:** 12 score dimensions with category mappings.
@@ -124,8 +131,8 @@ Provides adapters translating the existing Core DAG `WorkflowPlan` schema into s
 - [x] **Jarvis Mode Registry:** Selectable modes with unique capabilities.
 - [x] **Workflow Visualization Adapters:** Dynamic translation of DAG nodes to interactive paths.
 - [x] **Unified Settings Store:** Single JSON file managing config, privacy, and appearance.
-- [x] **Website Isolation:** Built a dedicated, completely separate `website/` directory for public-facing assets.
-- [x] **Metadata Upgrade:** Bumped package to `0.1.1` and configured test suites.
+- [x] **Website Redesign:** Built a dedicated, completely separate `website/` directory featuring Amadeus branding.
+- [x] **Metadata Upgrade:** Configured package settings and test suites.
 
 ### Future Work (v0.1.2+)
 - [ ] Direct integration of Electron WebView sessions with the `EmbeddedBrowser` abstractions.
@@ -140,10 +147,10 @@ Provides adapters translating the existing Core DAG `WorkflowPlan` schema into s
 To clean up old native builds and user workspaces without touching active repository source files:
 ```bash
 # Windows Powershell
-Remove-Item -Recurse -Force "$env:APPDATA\AI-OS-Desktop" -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force "$env:APPDATA\Amadeus" -ErrorAction SilentlyContinue
 
 # Unix/macOS
-rm -rf ~/.config/AI-OS-Desktop
+rm -rf ~/.config/Amadeus
 ```
 
 ### Installation of Dependencies
@@ -154,7 +161,7 @@ npm install
 ```
 
 ### Running Targeted Test Suite
-To verify the JARVIS v0.1.1 features completely:
+To verify the Amadeus features completely:
 ```bash
 # Run the newly added test suite
 node --test tests/jarvis_v011.test.ts
@@ -164,7 +171,7 @@ npm test
 ```
 
 ### Building/Packaging Desktop Application
-To compile, package, and package-smoke-test the 0.1.1 distribution:
+To compile and package the standalone Windows Amadeus binary:
 ```bash
 # Build the Electron package
 npm run desktop:package
