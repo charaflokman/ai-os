@@ -28,8 +28,9 @@ import { createOpenAIProvider, createOpenAIAccount, createOpenAICredentialRef, c
 import { createOpenRouterProvider, createOpenRouterAccount, createOpenRouterCredentialRef, createOpenRouterPolicy } from "../providers/openrouter/openrouterFactory.ts";
 import { createOllamaProvider, createOllamaPolicy } from "../providers/local/ollamaFactory.ts";
 import { createCompatProvider, createCompatAccount, createCompatCredentialRef, createCompatPolicy, COMPAT_PROVIDERS } from "../providers/compat/compatProvider.ts";
+import { HuggingFaceProvider } from "../providers/huggingfaceProvider.ts";
 import type { ProviderAdapter } from "../providers/types.ts";
-import type { CredentialRef, ProviderPolicy } from "./types.ts";
+import type { CredentialRef, ProviderPolicy, AccountResource, ModelCatalogEntry } from "./types.ts";
 import { join } from "node:path";
 
 function buildCore(
@@ -136,6 +137,83 @@ function buildRegistries(providers: ProviderAdapter[], credentialsByAccount: Rec
   return { providerRegistry, modelRegistry, accountRegistry };
 }
 
+export function buildHuggingFaceProviderAndPolicy(providerId = "huggingface", envName = "HF_TOKEN"): { provider: ProviderAdapter; policy: ProviderPolicy; credentialRef: CredentialRef } {
+  const accountResourceId = `acct_${providerId}`;
+  const account: AccountResource = {
+    accountResourceId,
+    providerId,
+    accountIdentifier: `${providerId}-default`,
+    authenticationMethod: "api_key",
+    policyStatus: "ALLOWED",
+    enabled: true,
+    availableModels: ["meta-llama/Llama-3.1-8B-Instruct", "meta-llama/Llama-3-8b-instruct", "Qwen/Qwen2.5-72B-Instruct", "black-forest-labs/FLUX.1-schnell"],
+    quota: null,
+    lastPolicyVerification: null,
+  };
+  const models: ModelCatalogEntry[] = [
+    {
+      modelId: "meta-llama/Llama-3.1-8B-Instruct",
+      providerId,
+      providerKind: "future",
+      displayName: "Llama-3.1-8B-Instruct",
+      taskTypes: ["text-generation", "coding", "reasoning"],
+      contextWindowTokens: 131072,
+      supports: { tools: false, structuredOutput: false, vision: false, citations: false, code: true },
+      inputCostPerMillion: 0.18,
+      outputCostPerMillion: 0.18,
+      latencyMs: 150,
+      qualityScore: 0.85,
+      reliabilityScore: 0.9,
+      policyStatus: "ALLOWED",
+      available: true,
+    },
+    {
+      modelId: "meta-llama/Llama-3-8b-instruct",
+      providerId,
+      providerKind: "future",
+      displayName: "Llama-3-8b-instruct",
+      taskTypes: ["text-generation", "coding"],
+      contextWindowTokens: 8192,
+      supports: { tools: false, structuredOutput: false, vision: false, citations: false, code: true },
+      inputCostPerMillion: 0.07,
+      outputCostPerMillion: 0.07,
+      latencyMs: 100,
+      qualityScore: 0.75,
+      reliabilityScore: 0.9,
+      policyStatus: "ALLOWED",
+      available: true,
+    }
+  ];
+  const provider = new HuggingFaceProvider(providerId, process.env[envName] ?? null, account, models);
+  const policy: ProviderPolicy = {
+    providerId,
+    policyStatus: "ALLOWED",
+    multipleAccounts: "ALLOWED",
+    freeQuotaAccumulation: "UNKNOWN",
+    apiAutomation: "ALLOWED",
+    browserAutomation: "UNKNOWN",
+    accountSwitching: "ALLOWED",
+    apiKeyUsage: "ALLOWED",
+    freeTierRestrictions: "No specific restriction beyond rate limits.",
+    policyUrls: ["https://huggingface.co/terms-of-service"],
+    evidenceSummary: "Default Hugging Face serverless inference policy setup.",
+    lastCheckedAt: new Date().toISOString(),
+    reviewRequiredBeforeUse: false,
+  };
+  const credentialRef: CredentialRef = {
+    credentialRefId: `cred_${accountResourceId}`,
+    providerId,
+    accountResourceId,
+    secretBackend: "environment",
+    secretName: envName,
+    scopeSummary: "Hugging Face Inference token credential.",
+    createdAt: new Date().toISOString(),
+    rotatedAt: null,
+    enabled: true,
+  };
+  return { provider, policy, credentialRef };
+}
+
 export function createPhase1System(root = DEFAULT_WORKSPACE_ROOT) {
   const providers = createMockProviders();
   const registries = buildRegistries(providers);
@@ -151,6 +229,8 @@ export function createPhase2System(root = DEFAULT_WORKSPACE_ROOT) {
   const openrouterProvider = createOpenRouterProvider("openrouter");
   const ollamaProvider = createOllamaProvider("local");
   const compatProviders = COMPAT_PROVIDERS.map((spec) => createCompatProvider(spec.providerId));
+  const hf = buildHuggingFaceProviderAndPolicy();
+
   const providers: ProviderAdapter[] = [
     ...createMockProviders(),
     geminiProvider,
@@ -159,6 +239,7 @@ export function createPhase2System(root = DEFAULT_WORKSPACE_ROOT) {
     openrouterProvider,
     ...compatProviders,
     ollamaProvider,
+    hf.provider,
   ];
   const policies: ProviderPolicy[] = [
     ...createMockPolicies(),
@@ -168,12 +249,14 @@ export function createPhase2System(root = DEFAULT_WORKSPACE_ROOT) {
     createOpenRouterPolicy("openrouter"),
     ...COMPAT_PROVIDERS.map((spec) => createCompatPolicy(spec.providerId, spec.envName)),
     createOllamaPolicy("local"),
+    hf.policy,
   ];
   const credentials: Record<string, CredentialRef> = {
     [geminiProvider.getAccount().accountResourceId]: createGeminiCredentialRef("gemini"),
     [anthropicProvider.getAccount().accountResourceId]: createAnthropicCredentialRef("anthropic"),
     [openaiProvider.getAccount().accountResourceId]: createOpenAICredentialRef("openai"),
     [openrouterProvider.getAccount().accountResourceId]: createOpenRouterCredentialRef("openrouter"),
+    [hf.provider.getAccount().accountResourceId]: hf.credentialRef,
   };
   for (const spec of COMPAT_PROVIDERS) {
     const accountResourceId = createCompatAccount(spec.providerId, spec.models.map((model) => model.modelId)).accountResourceId;
@@ -210,6 +293,8 @@ export function createPhase2SystemWithAccounts(
   const openrouterProvider = createOpenRouterProvider("openrouter");
   const ollamaProvider = createOllamaProvider("local");
   const compatProviders = COMPAT_PROVIDERS.map((spec) => createCompatProvider(spec.providerId));
+  const hf = buildHuggingFaceProviderAndPolicy();
+
   const baseProviders: ProviderAdapter[] = [
     geminiProvider,
     anthropicProvider,
@@ -217,6 +302,7 @@ export function createPhase2SystemWithAccounts(
     openrouterProvider,
     ...compatProviders,
     ollamaProvider,
+    hf.provider,
   ];
   const providers: ProviderAdapter[] = [...createMockProviders(), ...baseProviders];
   const policies: ProviderPolicy[] = [
@@ -227,12 +313,14 @@ export function createPhase2SystemWithAccounts(
     createOpenRouterPolicy("openrouter"),
     ...COMPAT_PROVIDERS.map((spec) => createCompatPolicy(spec.providerId, spec.envName)),
     createOllamaPolicy("local"),
+    hf.policy,
   ];
   const credentials: Record<string, CredentialRef> = {
     [geminiProvider.getAccount().accountResourceId]: createGeminiCredentialRef("gemini"),
     [anthropicProvider.getAccount().accountResourceId]: createAnthropicCredentialRef("anthropic"),
     [openaiProvider.getAccount().accountResourceId]: createOpenAICredentialRef("openai"),
     [openrouterProvider.getAccount().accountResourceId]: createOpenRouterCredentialRef("openrouter"),
+    [hf.provider.getAccount().accountResourceId]: hf.credentialRef,
   };
   for (const spec of COMPAT_PROVIDERS) {
     const accountResourceId = createCompatAccount(spec.providerId, spec.models.map((model) => model.modelId)).accountResourceId;
@@ -341,6 +429,23 @@ function createExtraProvider(spec: ExtraAccountSpec): ProviderAdapter {
       return createAnthropicProvider(providerId, spec.envName, account);
     case "openrouter":
       return createOpenRouterProvider(providerId, spec.envName, account);
+    case "huggingface":
+      return new HuggingFaceProvider(providerId, process.env[spec.envName] ?? null, account, baseModels.map((id) => ({
+        modelId: id,
+        providerId,
+        providerKind: "future",
+        displayName: id.split("/").pop() ?? id,
+        taskTypes: ["text-generation", "coding", "reasoning"],
+        contextWindowTokens: 8192,
+        supports: { tools: false, structuredOutput: false, vision: false, citations: false, code: true },
+        inputCostPerMillion: 0.0,
+        outputCostPerMillion: 0.0,
+        latencyMs: 150,
+        qualityScore: 0.8,
+        reliabilityScore: 0.9,
+        policyStatus: "ALLOWED",
+        available: true,
+      })));
     default:
       throw new Error(`unsupported_provider:${spec.providerId}`);
   }
@@ -356,6 +461,8 @@ function baseModelsFor(providerId: string): string[] {
       return createAnthropicAccount("anthropic").availableModels;
     case "openrouter":
       return createOpenRouterAccount("openrouter").availableModels;
+    case "huggingface":
+      return ["meta-llama/Llama-3.1-8B-Instruct", "meta-llama/Llama-3-8b-instruct", "Qwen/Qwen2.5-72B-Instruct", "black-forest-labs/FLUX.1-schnell"];
     default:
       return [];
   }
@@ -363,7 +470,8 @@ function baseModelsFor(providerId: string): string[] {
 
 function createExtraPolicy(spec: { providerId: string; accountResourceId: string }): ProviderPolicy {
   const providerId = spec.accountResourceId.slice("acct_".length);
-  switch (spec.providerId) {
+  const baseProviderId = spec.providerId;
+  switch (baseProviderId) {
     case "gemini":
       return createGeminiPolicy(providerId);
     case "openai":
@@ -372,6 +480,8 @@ function createExtraPolicy(spec: { providerId: string; accountResourceId: string
       return createAnthropicPolicy(providerId);
     case "openrouter":
       return createOpenRouterPolicy(providerId);
+    case "huggingface":
+      return buildHuggingFaceProviderAndPolicy(providerId).policy;
     default:
       throw new Error(`unsupported_provider:${spec.providerId}`);
   }

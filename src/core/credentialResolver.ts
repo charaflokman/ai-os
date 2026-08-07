@@ -10,6 +10,7 @@ export const KNOWN_CREDENTIAL_ENV_NAMES = [
   "DEEPSEEK_API_KEY",
   "GROQ_API_KEY",
   "GITHUB_TOKEN",
+  "HF_TOKEN",
 ] as const;
 
 export function isValidCredentialEnvName(name: string): boolean {
@@ -32,6 +33,8 @@ export const PROVIDER_ENV_MAP: Record<string, string> = {
   "mock-deepseek": "DEEPSEEK_API_KEY",
   "groq": "GROQ_API_KEY",
   "mock-groq": "GROQ_API_KEY",
+  "huggingface": "HF_TOKEN",
+  "mock-huggingface": "HF_TOKEN",
 };
 
 export class CredentialResolver {

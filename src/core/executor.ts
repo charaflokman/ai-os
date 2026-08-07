@@ -2,8 +2,10 @@ import type { ExecutionOptions, ExecutionResult, MissionBrief, RouteDecision, Ru
 import { nowIso } from "./ids.ts";
 import { TaskDifficultyAgent } from "./difficulty.ts";
 import { ModelRouter } from "./router.ts";
+import { validateWorkflowPlan } from "./planner.ts";
 import { ApprovalGate } from "./approval.ts";
-import { FileStateStore, initialState } from "./state.ts";
+import { ExecutableAgentRegistry, AgentInput } from "./agent.ts";
+import { FileStateStore, initialState, transitionTo } from "./state.ts";
 import { LocalTraceStore, redactSecrets } from "./tracing.ts";
 import { ResultsReporter } from "./reporting.ts";
 import { consumeQuota } from "./quota.ts";
@@ -37,6 +39,7 @@ export class WorkflowExecutor {
   private readonly approvalGate = new ApprovalGate();
   private readonly reporter = new ResultsReporter();
   private readonly assembler = new ContextAssembler();
+  private readonly executableAgents = new ExecutableAgentRegistry();
 
   private readonly providers: ProviderAdapter[];
   private readonly router: ModelRouter;
@@ -117,6 +120,9 @@ export class WorkflowExecutor {
   }
 
   private async runOnce(mission: MissionBrief, plan: WorkflowPlan, options: ExecutionOptions = {}): Promise<ExecutionResult> {
+    // Validate the workflow DAG plan before execution
+    validateWorkflowPlan(plan);
+
     // Phase 8 — one execution run of a task carries one runId, shared by every
     // trace and failure record of this run (correlation with the audit
     // lifecycle is via (taskId, nodeId, timestamp)).
@@ -127,13 +133,13 @@ export class WorkflowExecutor {
     let state = await this.stateStore.exists(mission.taskId)
       ? await this.stateStore.loadState(mission.taskId)
       : initialState(mission.taskId);
-    state.status = "running";
+    transitionTo(state, "running");
     if (!state.warnings) state.warnings = [];
     state.inFlight = state.inFlight ?? null;
     await this.effect("audit", mission.taskId, null, state, () => this.audit("info", "mission_started", { objective: mission.objective, nodeCount: plan.nodes.length, riskLevel: mission.riskLevel }, mission.taskId, null));
 
     if (plan.nodes.length === 0) {
-      state.status = "failed";
+      transitionTo(state, "failed");
       state.currentNodeId = null;
       state.inFlight = null;
       await this.stateStore.saveState(state);
@@ -169,7 +175,7 @@ export class WorkflowExecutor {
         const request = { ...this.approvalGate.createRequest(mission.taskId, current, mission.riskLevel), approved };
         state.approvals.push(request);
         if (!approved) {
-          state.status = "blocked";
+          transitionTo(state, "blocked");
           state.inFlight = null;
           // Phase 12 — commit the blocked state BEFORE any side store write:
           // the state file is the sole authoritative commit point on every
@@ -188,7 +194,7 @@ export class WorkflowExecutor {
       const resourcePlan = this.router.buildResourcePlan(mission, difficulty);
       const route = resourcePlan.selected ?? resourcePlan.legalCandidates[0] ?? null;
       if (!route) {
-        state.status = "failed";
+        transitionTo(state, "failed");
         state.failedNodeIds.push(current.nodeId);
         state.inFlight = null;
         current.error = resourcePlan.blockedReasons.join("; ") || "no_route";
@@ -208,15 +214,58 @@ export class WorkflowExecutor {
 
       let recoveryRuns = 0;
       try {
-        let completion = await this.runWithFallback(
-          route,
-          difficulty,
-          mission,
-          current,
-          options,
-          outputs,
-          deferredOutputTokens
-        );
+        let completion;
+        const agent = this.executableAgents.get(current.assignedTo);
+        if (agent) {
+          const agentInput: AgentInput = {
+            missionId: mission.taskId,
+            taskId: mission.taskId,
+            nodeId: current.nodeId,
+            objective: current.title,
+            context: redactSecrets(mission.context),
+            dependencies: Object.fromEntries(
+              Array.from(outputs.entries()).map(([k, v]) => [k, redactSecrets(v)])
+            ),
+            constraints: mission.constraints.map((c) => redactSecrets(c)),
+            requiredCapabilities: current.verification,
+          };
+          const agentResult = await agent.execute(agentInput, async (promptText) => {
+            const stepCompletion = await this.runWithFallback(
+              route,
+              difficulty,
+              { ...mission, objective: redactSecrets(promptText) },
+              current,
+              options,
+              outputs,
+              deferredOutputTokens
+            );
+            return redactSecrets(stepCompletion.content);
+          });
+          if (!agentResult.success) {
+            throw new Error(agentResult.errors.map((e) => redactSecrets(e)).join("; ") || "agent_execution_failed");
+          }
+          // Adapt AgentResult to the expected completion structure
+          completion = {
+            route,
+            usage: { inputTokens: 0, outputTokens: 0, totalTokens: 0, timestamp: nowIso(), source: "ESTIMATED" as const },
+            latencyMs: 0,
+            retries: 0,
+            errors: agentResult.errors.map((e) => redactSecrets(e)),
+            toolsUsed: [] as string[],
+            content: redactSecrets(agentResult.output),
+            fallbackUsed: false,
+          };
+        } else {
+          completion = await this.runWithFallback(
+            route,
+            difficulty,
+            mission,
+            current,
+            options,
+            outputs,
+            deferredOutputTokens
+          );
+        }
         if (options.evaluate === true && (options.recoveryAttempts ?? 0) > 0) {
           for (let attempt = 0; attempt <= (options.recoveryAttempts ?? 0); attempt += 1) {
             const evaluation = evaluateNode(current, completion.content, mission, nowIso());
@@ -254,7 +303,7 @@ export class WorkflowExecutor {
         await this.flushWarnings(state, warningsBeforeEffects);
         completedThisRun += 1;
       } catch (err) {
-        state.status = "failed";
+        transitionTo(state, "failed");
         state.failedNodeIds.push(current.nodeId);
         state.inFlight = null;
         current.error = redactSecrets(err instanceof Error ? err.message : String(err));
@@ -275,7 +324,7 @@ export class WorkflowExecutor {
       }
 
       if (options.interruptAfterCompletedNodes && completedThisRun >= options.interruptAfterCompletedNodes) {
-        state.status = "interrupted";
+        transitionTo(state, "interrupted");
         state.currentNodeId = current.nodeId;
         state.inFlight = null;
         await this.stateStore.saveState(state);
@@ -286,7 +335,7 @@ export class WorkflowExecutor {
       }
     }
 
-    state.status = "completed";
+    transitionTo(state, "completed");
     state.currentNodeId = null;
     state.inFlight = null;
     await this.stateStore.saveState(state);

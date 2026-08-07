@@ -111,6 +111,24 @@ export async function dispatch(service: DesktopService, operation: Operation, ra
         return { ok: true, operation, data: await service.taskEvents((params.taskId as string | undefined) ?? null) };
       case "task:stats":
         return { ok: true, operation, data: await service.taskStats() };
+      case "jarvis.getMode":
+        return { ok: true, operation, data: await service.getJarvisMode() };
+      case "jarvis.switchMode":
+        return { ok: true, operation, data: await service.switchJarvisMode(params.modeId as string) };
+      case "jarvis.listModes":
+        return { ok: true, operation, data: await service.listJarvisModes() };
+      case "jarvis.getRecommendations":
+        return { ok: true, operation, data: await service.getJarvisRecommendations(params) };
+      case "jarvis.listMemories":
+        return { ok: true, operation, data: await service.listJarvisMemories() };
+      case "jarvis.addMemory":
+        return { ok: true, operation, data: await service.addJarvisMemory(params) };
+      case "jarvis.deleteMemory":
+        return { ok: true, operation, data: await service.deleteJarvisMemory(params.id as string) };
+      case "jarvis.listLearnings":
+        return { ok: true, operation, data: await service.listJarvisLearnings() };
+      case "jarvis.discoverHfModels":
+        return { ok: true, operation, data: await service.discoverHfModels((params.query as string | undefined) ?? "") };
       default:
         return { ok: false, operation, error: { code: "VALIDATION_FAILED", message: `unsupported operation: ${operation}` } };
     }

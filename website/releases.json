@@ -1,0 +1,29 @@
+{
+  "version": "0.1.0",
+  "name": "AI OS Core Engine & UI",
+  "releaseDate": "2026-08-04",
+  "buildTarget": "Node.js >= 24, Electron 43.2.0",
+  "targets": {
+    "win32_x64": {
+      "platform": "Windows (x64)",
+      "status": "AVAILABLE",
+      "executable": "dist/AI-OS-Desktop-win32-x64/AI-OS-Desktop.exe",
+      "localBuildCmd": "npm run desktop:package",
+      "downloadUrl": "https://github.com/charaflokman/ai-os/releases/download/v0.1.0/AI-OS-Desktop-win32-x64.zip"
+    },
+    "darwin_x64": {
+      "platform": "macOS (x64/arm64)",
+      "status": "BUILD_FROM_SOURCE",
+      "executable": "N/A",
+      "localBuildCmd": "electron-packager . AI-OS-Desktop --platform=darwin --arch=all --out=dist",
+      "downloadUrl": ""
+    },
+    "linux_x64": {
+      "platform": "Linux (x64)",
+      "status": "BUILD_FROM_SOURCE",
+      "executable": "N/A",
+      "localBuildCmd": "electron-packager . AI-OS-Desktop --platform=linux --arch=x64 --out=dist",
+      "downloadUrl": ""
+    }
+  }
+}

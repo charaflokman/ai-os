@@ -1,6 +1,66 @@
 import type { DifficultyProfile, MissionBrief, WorkflowNode, WorkflowPlan } from "./types.ts";
 import { nowIso } from "./ids.ts";
 
+export function validateWorkflowPlan(plan: WorkflowPlan): void {
+  if (!plan || !Array.isArray(plan.nodes)) {
+    throw new Error("invalid_workflow_plan: Plan must contain nodes array.");
+  }
+
+  const nodeIds = new Set<string>();
+  const nodesMap = new Map<string, WorkflowNode>();
+
+  for (const node of plan.nodes) {
+    if (!node.nodeId || typeof node.nodeId !== "string") {
+      throw new Error("invalid_workflow_plan: Node has missing or invalid nodeId.");
+    }
+    if (!node.kind || typeof node.kind !== "string") {
+      throw new Error(`invalid_workflow_plan: Node "${node.nodeId}" has missing or invalid kind.`);
+    }
+    if (nodeIds.has(node.nodeId)) {
+      throw new Error(`invalid_workflow_plan: Duplicate nodeId detected: "${node.nodeId}".`);
+    }
+    nodeIds.add(node.nodeId);
+    nodesMap.set(node.nodeId, node);
+  }
+
+  // Validate dependencies
+  for (const node of plan.nodes) {
+    if (!Array.isArray(node.dependsOn)) {
+      throw new Error(`invalid_workflow_plan: Node "${node.nodeId}" dependsOn must be an array.`);
+    }
+    for (const dep of node.dependsOn) {
+      if (!nodesMap.has(dep)) {
+        throw new Error(`invalid_workflow_plan: Node "${node.nodeId}" has missing or invalid dependency "${dep}".`);
+      }
+    }
+  }
+
+  // Check for circular dependencies using DFS
+  const visited = new Set<string>();
+  const tempMark = new Set<string>();
+
+  function dfs(nodeId: string): void {
+    if (tempMark.has(nodeId)) {
+      throw new Error(`circular_dependency: Cycle detected involving node "${nodeId}".`);
+    }
+    if (visited.has(nodeId)) return;
+
+    tempMark.add(nodeId);
+    const node = nodesMap.get(nodeId)!;
+    for (const dep of node.dependsOn) {
+      dfs(dep);
+    }
+    tempMark.delete(nodeId);
+    visited.add(nodeId);
+  }
+
+  for (const node of plan.nodes) {
+    if (!visited.has(node.nodeId)) {
+      dfs(node.nodeId);
+    }
+  }
+}
+
 export class WorkflowOrchestrator {
   createPlan(mission: MissionBrief, difficulty: DifficultyProfile): WorkflowPlan {
     const nodes: WorkflowNode[] = [

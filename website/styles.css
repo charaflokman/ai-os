@@ -1,0 +1,77 @@
+/* Custom CSS rules for futuristic premium visual styling */
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .font-space {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+pre, code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* Glassmorphism panel blur & glow */
+.bg-brand-card {
+    background-color: rgba(18, 24, 38, 0.65);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Technical mesh grid decoration */
+.tech-grid {
+    background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Circular animation keyframes */
+@keyframes spin-dashed {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.animate-spin-slow {
+    animation: spin-dashed 12s linear infinite;
+}
+
+/* Smooth fade-in animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Spherical interactive dot highlighting */
+.jarvis-trigger-node {
+    cursor: pointer;
+    transform-origin: center;
+}
+
+.jarvis-trigger-node:hover {
+    box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+    scale: 1.08;
+}
+
+.jarvis-trigger-node.active-node {
+    border-color: #00F0FF !important;
+    background-color: rgba(0, 240, 255, 0.1) !important;
+    color: #00F0FF !important;
+    box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}

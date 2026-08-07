@@ -70,6 +70,29 @@ async function readJsonOrThrow<T>(path: string): Promise<T> {
   throw error;
 }
 
+export const VALID_TRANSITIONS: Record<TaskState["status"], Set<TaskState["status"]>> = {
+  created: new Set(["running", "failed"]),
+  running: new Set(["completed", "failed", "blocked", "interrupted"]),
+  blocked: new Set(["running", "failed"]),
+  failed: new Set(["running", "created"]),
+  completed: new Set([]),
+  interrupted: new Set(["running", "failed"]),
+};
+
+export function validateTransition(from: TaskState["status"], to: TaskState["status"]): void {
+  if (from === to) return;
+  const valid = VALID_TRANSITIONS[from];
+  if (!valid || !valid.has(to)) {
+    throw new Error(`invalid_state_transition: Cannot transition task from status "${from}" to "${to}".`);
+  }
+}
+
+export function transitionTo(state: TaskState, nextStatus: TaskState["status"]): void {
+  validateTransition(state.status, nextStatus);
+  state.status = nextStatus;
+  state.updatedAt = nowIso();
+}
+
 export function initialState(taskId: string): TaskState {
   return {
     taskId,

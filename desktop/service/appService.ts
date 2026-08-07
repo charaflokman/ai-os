@@ -12,6 +12,13 @@ import { AiAccountManager } from "../../src/core/accountManager.ts";
 import { AiConnectionManager } from "../../src/core/connectionManager.ts";
 import { runDoctor } from "../../src/core/doctor.ts";
 import { LocalModelsManager, LOCAL_MODEL_SUGGESTIONS } from "../../src/core/localModels.ts";
+import { MemoryStore } from "../../src/core/memory.ts";
+import { LearningLayer } from "../../src/core/learning.ts";
+import { ModeManager } from "../../src/core/jarvisMode.ts";
+import { RecommendationEngine } from "../../src/core/recommendation.ts";
+import { createDefaultSkillRegistry, createDefaultToolRegistry } from "../../src/core/skill.ts";
+import { HuggingFaceDiscovery } from "../../src/providers/huggingfaceProvider.ts";
+import { join } from "node:path";
 import { ProviderCredentialStore, SETUP_CLOUD_PROVIDERS, setupFactFor, SETUP_LOCAL_RUNTIMES } from "../../src/core/providerCredentials.ts";
 import { SetupStateStore } from "../../src/core/setupState.ts";
 import { deriveTaskStatus, statusReport, STATUS_JSON_MAX_TASKS } from "../../src/core/ops.ts";
@@ -66,6 +73,11 @@ import {
   type TaskEventView,
   type TaskEventsView,
   type TaskStatsView,
+  type JarvisModeView,
+  type RecommendationView,
+  type MemoryViewEntry,
+  type LearningViewEntry,
+  type HfModelView,
 } from "../ipc/contracts.ts";
 
 const APP_NAME = "AI OS Desktop";
@@ -244,6 +256,10 @@ export class DesktopService {
   private readonly credentials: ProviderCredentialStore;
   private readonly setupState: SetupStateStore;
   private readonly probe: ProviderProbe;
+  private memoryStore: MemoryStore | null = null;
+  private learningLayer: LearningLayer | null = null;
+  private modeManager: ModeManager | null = null;
+  private recommendationEngine: RecommendationEngine | null = null;
   readonly startedAt = new Date().toISOString();
 
   constructor(
@@ -269,7 +285,29 @@ export class DesktopService {
     if (this.phase === "phase1") {
       this.manager = manager;
       this.connection = new AiConnectionManager(this.root, manager);
-      this.system = createPhase1System(this.root);
+      const system = createPhase1System(this.root);
+      this.system = system;
+
+      // Initialize JARVIS Core Subsystems
+      const memoryFilePath = join(this.root, "jarvis_memory.json");
+      const learningFilePath = join(this.root, "jarvis_learning.json");
+      this.memoryStore = new MemoryStore(memoryFilePath);
+      this.learningLayer = new LearningLayer(learningFilePath);
+      this.modeManager = new ModeManager();
+
+      await this.memoryStore.load();
+      await this.learningLayer.load();
+
+      this.recommendationEngine = new RecommendationEngine({
+        modelRegistry: system.modelRegistry,
+        providerRegistry: system.providerRegistry,
+        accountRegistry: system.accountRegistry,
+        policyEngine: system.policyEngine,
+        toolRegistry: createDefaultToolRegistry(),
+        skillRegistry: createDefaultSkillRegistry(),
+        modeManager: this.modeManager,
+        learningLayer: this.learningLayer,
+      });
       return;
     }
     const connection = new AiConnectionManager(this.root, manager);
@@ -312,6 +350,27 @@ export class DesktopService {
     this.manager = manager;
     this.connection = connection;
     this.system = system;
+
+    // Initialize JARVIS Core Subsystems
+    const memoryFilePath = join(this.root, "jarvis_memory.json");
+    const learningFilePath = join(this.root, "jarvis_learning.json");
+    this.memoryStore = new MemoryStore(memoryFilePath);
+    this.learningLayer = new LearningLayer(learningFilePath);
+    this.modeManager = new ModeManager();
+
+    await this.memoryStore.load();
+    await this.learningLayer.load();
+
+    this.recommendationEngine = new RecommendationEngine({
+      modelRegistry: system.modelRegistry,
+      providerRegistry: system.providerRegistry,
+      accountRegistry: system.accountRegistry,
+      policyEngine: system.policyEngine,
+      toolRegistry: createDefaultToolRegistry(),
+      skillRegistry: createDefaultSkillRegistry(),
+      modeManager: this.modeManager,
+      learningLayer: this.learningLayer,
+    });
   }
 
   private requireSystem(): NonNullable<typeof this.system> {
@@ -1004,6 +1063,150 @@ export class DesktopService {
       ok: check.ok,
       result: check.ok ? "PASS" : "FAIL" as "PASS" | "FAIL",
       message: redactSecrets(check.message),
+    }));
+  }
+
+  /* -------------------------------------------------------------- */
+  /* JARVIS API handlers                                              */
+  /* -------------------------------------------------------------- */
+
+  async getJarvisMode(): Promise<JarvisModeView> {
+    const manager = this.modeManager;
+    if (!manager) throw new AppError("INTERNAL", "JARVIS ModeManager not initialized");
+    const active = manager.getActiveMode();
+    return {
+      id: active.id,
+      name: active.name,
+      description: active.description,
+      preferredAgents: active.preferredAgents,
+      preferredSkills: active.preferredSkills,
+      preferredTools: active.preferredTools,
+      preferredWorkflows: active.preferredWorkflows,
+      permissions: active.permissions,
+      isActive: true,
+    };
+  }
+
+  async switchJarvisMode(modeId: string): Promise<JarvisModeView> {
+    const manager = this.modeManager;
+    if (!manager) throw new AppError("INTERNAL", "JARVIS ModeManager not initialized");
+    manager.switchMode(modeId);
+    return this.getJarvisMode();
+  }
+
+  async listJarvisModes(): Promise<JarvisModeView[]> {
+    const manager = this.modeManager;
+    if (!manager) throw new AppError("INTERNAL", "JARVIS ModeManager not initialized");
+    const active = manager.getActiveMode();
+    return manager.listModes().map((m) => ({
+      id: m.id,
+      name: m.name,
+      description: m.description,
+      preferredAgents: m.preferredAgents,
+      preferredSkills: m.preferredSkills,
+      preferredTools: m.preferredTools,
+      preferredWorkflows: m.preferredWorkflows,
+      permissions: m.permissions,
+      isActive: m.id === active.id,
+    }));
+  }
+
+  async getJarvisRecommendations(params: Record<string, any>): Promise<RecommendationView[]> {
+    const engine = this.recommendationEngine;
+    if (!engine) throw new AppError("INTERNAL", "JARVIS RecommendationEngine not initialized");
+    const recs = engine.recommend(params as any);
+    return recs.map((r) => ({
+      id: r.id,
+      entityId: r.entityId,
+      entityKind: r.entityKind,
+      text: r.text,
+      explanations: r.explanations,
+      score: r.score,
+    }));
+  }
+
+  async listJarvisMemories(): Promise<MemoryViewEntry[]> {
+    const store = this.memoryStore;
+    if (!store) throw new AppError("INTERNAL", "JARVIS MemoryStore not initialized");
+    return store.listAll().map((m) => ({
+      id: m.id,
+      type: m.type,
+      content: m.content,
+      source: m.source,
+      confidence: m.confidence,
+      createdAt: m.createdAt,
+      updatedAt: m.updatedAt,
+      importance: m.importance,
+      tags: m.tags,
+      scope: m.scope,
+    }));
+  }
+
+  async addJarvisMemory(params: Record<string, any>): Promise<MemoryViewEntry> {
+    const store = this.memoryStore;
+    if (!store) throw new AppError("INTERNAL", "JARVIS MemoryStore not initialized");
+    const created = await store.createEntry(params as any);
+    return {
+      id: created.id,
+      type: created.type,
+      content: created.content,
+      source: created.source,
+      confidence: created.confidence,
+      createdAt: created.createdAt,
+      updatedAt: created.updatedAt,
+      importance: created.importance,
+      tags: created.tags,
+      scope: created.scope,
+    };
+  }
+
+  async deleteJarvisMemory(id: string): Promise<{ deleted: boolean }> {
+    const store = this.memoryStore;
+    if (!store) throw new AppError("INTERNAL", "JARVIS MemoryStore not initialized");
+    const deleted = await store.deleteEntry(id);
+    return { deleted };
+  }
+
+  async listJarvisLearnings(): Promise<LearningViewEntry[]> {
+    const layer = this.learningLayer;
+    if (!layer) throw new AppError("INTERNAL", "JARVIS LearningLayer not initialized");
+    const feedbackEntries: LearningViewEntry[] = layer.listFeedbacks().map((f) => ({
+      type: "feedback" as const,
+      entityId: f.entityId,
+      entityKind: f.entityKind,
+      text: `Recommendation ${f.action} for ${f.entityKind} "${f.entityId}"${f.correctionText ? ` (Correction: "${f.correctionText}")` : ""}`,
+      timestamp: f.timestamp,
+    }));
+    const signalEntries: LearningViewEntry[] = layer.listSignals().map((s) => ({
+      type: "signal" as const,
+      entityId: s.entityId,
+      entityKind: s.entityKind,
+      text: `${s.entityKind} "${s.entityId}" finished with status ${s.success ? "SUCCESS" : "FAILED"}${s.durationMs !== undefined ? ` in ${s.durationMs}ms` : ""}`,
+      timestamp: s.timestamp,
+    }));
+    const routingEntries: LearningViewEntry[] = layer.listRoutingPreferences().map((r) => ({
+      type: "routing" as const,
+      entityId: r.preferredModelId,
+      entityKind: "model",
+      text: `Preferred model "${r.preferredModelId}" on "${r.preferredProviderId}" for task type "${r.taskType}" finished with status ${r.success ? "SUCCESS" : "FAILED"}`,
+      timestamp: r.timestamp,
+    }));
+    return [...feedbackEntries, ...signalEntries, ...routingEntries].sort((a, b) => b.timestamp.localeCompare(a.timestamp));
+  }
+
+  async discoverHfModels(query: string): Promise<HfModelView[]> {
+    const hfToken = process.env.HF_TOKEN ?? null;
+    const discovery = new HuggingFaceDiscovery(hfToken);
+    const discovered = await discovery.discoverModels(query);
+    return discovered.map((m) => ({
+      modelId: m.modelId,
+      displayName: m.displayName,
+      inferenceProvider: m.inferenceProvider,
+      capabilities: m.capabilities,
+      contextWindow: m.contextWindow,
+      inputCostPerMillion: m.inputCostPerMillion,
+      outputCostPerMillion: m.outputCostPerMillion,
+      available: m.available,
     }));
   }
 

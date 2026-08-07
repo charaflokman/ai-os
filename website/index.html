@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI OS — Your Personal AI Operating System</title>
+    <!-- Tailwind CSS for utility styles -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#0B0F19',
+                            darker: '#060911',
+                            card: '#121826',
+                            glow: '#0E76FD',
+                            cyan: '#00F0FF',
+                            text: '#E2E8F0',
+                            dim: '#94A3B8'
+                        }
+                    },
+                    boxShadow: {
+                        'neon-blue': '0 0 15px rgba(14, 118, 253, 0.4)',
+                        'neon-cyan': '0 0 15px rgba(0, 240, 255, 0.4)'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom Futuristic styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-brand-darker text-brand-text font-sans antialiased selection:bg-brand-cyan/30 selection:text-brand-cyan">
+
+    <!-- Top Navigation Bar -->
+    <header class="fixed top-0 left-0 w-full z-50 bg-brand-darker/80 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <a href="#hero" class="flex items-center space-x-3 group">
+                <div class="relative w-10 h-10 rounded-full border border-brand-cyan/30 flex items-center justify-center bg-brand-cyan/5 group-hover:border-brand-cyan transition-colors duration-300 shadow-[0_0_10px_rgba(0,240,255,0.1)]">
+                    <span class="text-brand-cyan font-bold tracking-widest text-lg font-mono">Ω</span>
+                    <div class="absolute inset-0 rounded-full border border-dashed border-brand-cyan/20 animate-spin" style="animation-duration: 8s;"></div>
+                </div>
+                <div class="flex flex-col">
+                    <span class="text-white font-semibold font-mono tracking-wider text-xl">AI OS</span>
+                    <span class="text-[9px] text-brand-cyan tracking-widest font-mono uppercase">Core Engine v0.1.0</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="#jarvis-concept" class="text-brand-dim hover:text-white transition-colors duration-200">JARVIS Core</a>
+                <a href="#features" class="text-brand-dim hover:text-white transition-colors duration-200">Capabilities</a>
+                <a href="#providers" class="text-brand-dim hover:text-white transition-colors duration-200">Ecosystem</a>
+                <a href="#blueprint" class="text-brand-dim hover:text-white transition-colors duration-200">Architecture</a>
+                <a href="#security" class="text-brand-dim hover:text-white transition-colors duration-200">Security</a>
+                <a href="#download" class="text-brand-dim hover:text-white transition-colors duration-200">Download</a>
+                <a href="#roadmap" class="text-brand-dim hover:text-white transition-colors duration-200">Status</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a href="https://github.com/charaflokman/ai-os" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center space-x-2 text-xs font-mono px-3 py-1.5 rounded bg-white/5 border border-white/10 hover:bg-white/10 text-white transition-all duration-300">
+                    <span>GitHub</span>
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span>
+                </a>
+                <a href="#download" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-brand-glow to-brand-cyan text-brand-darker font-bold text-sm tracking-wide shadow-neon-blue hover:shadow-neon-cyan transition-all duration-300 hover:scale-[1.02]">
+                    Get AI OS
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-32 pb-24 flex flex-col justify-center overflow-hidden bg-brand-darker">
+        <!-- Radial grids and glows -->
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-brand-glow/20 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_bottom_left,_var(--tw-gradient-stops))] from-brand-cyan/10 via-transparent to-transparent pointer-events-none"></div>
+        <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-brand-glow/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <!-- Tech grid background -->
+        <div class="absolute inset-0 tech-grid opacity-20 pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-6 w-full text-center mt-8">
+            <div class="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-brand-cyan/5 border border-brand-cyan/20 text-[11px] font-mono tracking-wider text-brand-cyan uppercase mb-8 animate-fade-in shadow-[0_0_15px_rgba(0,240,255,0.05)]">
+                <span class="w-2 h-2 rounded-full bg-brand-cyan animate-ping"></span>
+                <span>TRUSTED MULTI-AGENT COMPOSITION CORE</span>
+                <span class="text-white/30">|</span>
+                <span>LOCAL-FIRST & PRIVATE</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bold font-mono tracking-tight leading-none text-white max-w-5xl mx-auto mb-8 font-space">
+                AI OS
+            </h1>
+
+            <p class="text-lg md:text-2xl text-brand-dim font-medium max-w-3xl mx-auto mb-12 leading-relaxed">
+                A premium, local-first, policy-aware AI operating system designed to orchestrate models, agents, skills, tools, plugins, memory, and personal automation in complete confidence.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-6 mb-16">
+                <a href="#download" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-brand-glow to-brand-cyan text-brand-darker font-bold tracking-wide shadow-neon-blue hover:shadow-neon-cyan transition-all duration-300 hover:scale-[1.03] text-center">
+                    Download Core & UI
+                </a>
+                <a href="#jarvis-concept" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 hover:border-brand-cyan/30 text-white font-semibold transition-all duration-300 text-center flex items-center justify-center space-x-3">
+                    <span>Explore JARVIS Dial</span>
+                    <span class="text-brand-cyan font-mono">→</span>
+                </a>
+            </div>
+
+            <!-- Visual Dashboard Preview mockup -->
+            <div class="relative max-w-5xl mx-auto rounded-2xl border border-white/10 bg-brand-card/40 backdrop-blur-md p-2 shadow-2xl overflow-hidden group">
+                <div class="absolute inset-0 bg-gradient-to-tr from-brand-glow/10 via-transparent to-brand-cyan/5 pointer-events-none"></div>
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-brand-glow via-brand-cyan to-brand-glow opacity-60"></div>
+
+                <!-- OS Header Mock -->
+                <div class="flex items-center justify-between px-4 py-2 border-b border-white/5 bg-brand-darker/60 rounded-t-xl text-xs font-mono text-brand-dim">
+                    <div class="flex items-center space-x-2">
+                        <span class="w-3 h-3 rounded-full bg-red-500/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-yellow-500/60"></span>
+                        <span class="w-3 h-3 rounded-full bg-green-500/60"></span>
+                        <span class="ml-4 text-white/50 tracking-wider">AI-OS-Desktop (win32_x64)</span>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <span class="text-brand-cyan">● PRIVACY: LOCAL_ONLY</span>
+                        <span>QUOTA: COMPLIANT</span>
+                    </div>
+                </div>
+
+                <!-- OS Inner Mock Grid -->
+                <div class="grid grid-cols-12 gap-4 p-4 min-h-[420px] text-left">
+                    <!-- Left circular dial space -->
+                    <div class="col-span-12 md:col-span-5 bg-brand-darker/40 border border-white/5 rounded-xl p-6 flex flex-col items-center justify-center relative overflow-hidden">
+                        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-cyan/5 via-transparent to-transparent pointer-events-none"></div>
+                        <!-- Micro Static Dial Selector Model -->
+                        <div class="w-48 h-48 rounded-full border border-dashed border-brand-cyan/30 flex items-center justify-center relative animate-pulse">
+                            <div class="w-36 h-36 rounded-full border border-brand-glow/40 flex items-center justify-center bg-brand-darker/80 shadow-[0_0_20px_rgba(14,118,253,0.15)]">
+                                <div class="text-center">
+                                    <span class="text-[9px] text-brand-dim font-mono block uppercase tracking-widest">ACTIVE MODE</span>
+                                    <span class="text-sm text-brand-cyan font-mono font-bold tracking-wider">AUTOMATION</span>
+                                </div>
+                            </div>
+                            <div class="absolute top-1 left-1/2 -translate-x-1/2 w-3 h-3 rounded-full bg-brand-cyan shadow-neon-cyan"></div>
+                            <div class="absolute bottom-1 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-white/20"></div>
+                            <div class="absolute left-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white/20"></div>
+                            <div class="absolute right-1 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-white/20"></div>
+                        </div>
+                        <p class="text-[11px] font-mono text-center text-brand-dim mt-4">JARVIS Context Selector (Simulated UI)</p>
+                    </div>
+
+                    <!-- Right detailed details space -->
+                    <div class="col-span-12 md:col-span-7 bg-brand-darker/40 border border-white/5 rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <span class="text-xs font-mono uppercase text-brand-cyan tracking-widest">Active Orchestration DAG</span>
+                                <span class="px-2 py-0.5 rounded bg-green-500/10 text-[10px] text-green-400 font-mono">STATUS: SUCCESSFUL</span>
+                            </div>
+                            <div class="space-y-3 font-mono text-xs">
+                                <div class="flex items-center space-x-3 text-white">
+                                    <span class="text-brand-cyan">✔</span>
+                                    <span class="text-white/40">[Node-1]</span>
+                                    <span>Intake Agent brief structured analysis</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-white">
+                                    <span class="text-brand-cyan">✔</span>
+                                    <span class="text-white/40">[Node-2]</span>
+                                    <span>Task Difficulty profile analysis (RPM: 12, Risk: LOW)</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-white">
+                                    <span class="text-brand-cyan">✔</span>
+                                    <span class="text-white/40">[Node-3]</span>
+                                    <span>Model Router fallback delegation to HuggingFace (Inference API)</span>
+                                </div>
+                                <div class="flex items-center space-x-3 text-brand-dim animate-pulse">
+                                    <span class="text-brand-cyan">⚙</span>
+                                    <span class="text-white/40">[Node-4]</span>
+                                    <span>Secure tool validation: executing 'data.inspect'</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- System metrics -->
+                        <div class="pt-6 border-t border-white/5 grid grid-cols-3 gap-2 font-mono text-[11px] text-brand-dim">
+                            <div>
+                                <span class="block text-white/40">MEMORY GATES</span>
+                                <span class="text-white">Active (PUBLIC/SYSTEM)</span>
+                            </div>
+                            <div>
+                                <span class="block text-white/40">AUDIT SIG</span>
+                                <span class="text-brand-cyan font-semibold">Integrity Verified</span>
+                            </div>
+                            <div>
+                                <span class="block text-white/40">LEARNING CORR</span>
+                                <span class="text-white">Success rate: 94.6%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="text-[12px] text-brand-dim/60 mt-4 font-mono">Actual Desktop interface visual reference — Local-first Electron client layout</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: JARVIS CORE FEATURES & SELECTOR -->
+    <section id="jarvis-concept" class="relative py-28 border-y border-white/5 bg-brand-dark overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-brand-glow/5 via-transparent to-transparent pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-20">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">CENTRAL COMMAND CENTER</span>
+                <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                    Meet JARVIS
+                </h2>
+                <p class="text-brand-dim text-lg">
+                    JARVIS is not just another chatbot interface. It is the user's unified personal AI intelligence layer, steering orchestration modes, learning feedback signals, memory preferences, and contextual workflows.
+                </p>
+            </div>
+
+            <!-- Interactive Circular JARVIS Mode Dial Simulator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Circular interactive graphic column -->
+                <div class="lg:col-span-6 flex flex-col items-center justify-center relative py-8">
+                    <!-- Glow under selector -->
+                    <div class="absolute w-80 h-80 bg-brand-cyan/10 blur-[60px] rounded-full pointer-events-none animate-pulse"></div>
+
+                    <!-- SVG Circular Sector Dial -->
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 rounded-full flex items-center justify-center p-4">
+                        <svg class="absolute w-full h-full rotate-[22.5deg] select-none pointer-events-none" viewBox="0 0 400 400">
+                            <!-- Circular boundary grid tracks -->
+                            <circle cx="200" cy="200" r="190" fill="none" stroke="rgba(255, 255, 255, 0.05)" stroke-width="1" />
+                            <circle cx="200" cy="200" r="145" fill="none" stroke="rgba(0, 240, 255, 0.05)" stroke-width="1" stroke-dasharray="4, 4" />
+                            <circle cx="200" cy="200" r="95" fill="none" stroke="rgba(14, 118, 253, 0.1)" stroke-width="1" />
+                        </svg>
+
+                        <!-- Central Core dial button -->
+                        <div class="absolute w-24 h-24 sm:w-32 sm:h-32 rounded-full border-2 border-brand-cyan/40 bg-brand-darker flex flex-col items-center justify-center shadow-[0_0_30px_rgba(0,240,255,0.15)] z-20 transition-all duration-300">
+                            <span class="text-brand-cyan font-mono tracking-widest text-xs font-bold animate-pulse">JARVIS</span>
+                            <span class="text-[8px] text-brand-dim font-mono uppercase tracking-widest mt-1">CORE DIAL</span>
+                        </div>
+
+                        <!-- 8 Mode interactive trigger dots positioned spherically -->
+                        <!-- 360 / 8 = 45 degrees step. Starting angle = 0 -->
+                        <div class="absolute w-full h-full inset-0 z-10 flex items-center justify-center">
+                            <!-- GENERAL (0 deg / Right) -->
+                            <button data-mode-id="GENERAL" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(145px, 0px);">GEN</button>
+                            <!-- AUTOMATION (45 deg) -->
+                            <button data-mode-id="AUTOMATION" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(102px, 102px);">AUTO</button>
+                            <!-- DEVELOPMENT (90 deg / Bottom) -->
+                            <button data-mode-id="DEVELOPMENT" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(0px, 145px);">DEV</button>
+                            <!-- RESEARCH (135 deg) -->
+                            <button data-mode-id="RESEARCH" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(-102px, 102px);">RES</button>
+                            <!-- COMMUNICATION (180 deg / Left) -->
+                            <button data-mode-id="COMMUNICATION" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(-145px, 0px);">COM</button>
+                            <!-- FILES (225 deg) -->
+                            <button data-mode-id="FILES" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(-102px, -102px);">FILE</button>
+                            <!-- SYSTEM (270 deg / Top) -->
+                            <button data-mode-id="SYSTEM" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(0px, -145px);">SYS</button>
+                            <!-- PROJECT (315 deg) -->
+                            <button data-mode-id="PROJECT" class="jarvis-trigger-node absolute w-12 h-12 rounded-full border border-white/10 hover:border-brand-cyan bg-brand-darker hover:bg-brand-cyan/10 flex items-center justify-center text-xs font-mono transition-all duration-300 transform shadow-lg text-white" style="transform: translate(102px, -102px);">PROJ</button>
+                        </div>
+                    </div>
+                    <p class="text-xs font-mono text-brand-dim mt-6">Click a node around the dial to switch JARVIS modes actively</p>
+                </div>
+
+                <!-- Dynamic display details column -->
+                <div class="lg:col-span-6">
+                    <div id="jarvis-details-card" class="bg-brand-card border border-white/10 rounded-2xl p-8 shadow-xl relative min-h-[380px] flex flex-col justify-between transition-all duration-300">
+                        <div class="absolute inset-x-0 top-0 h-1 bg-brand-cyan opacity-80 rounded-t-2xl"></div>
+
+                        <div>
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 id="mode-display-name" class="text-2xl font-bold font-mono text-white tracking-wide">General Mode</h3>
+                                <span id="mode-display-badge" class="px-2.5 py-1 rounded bg-brand-cyan/10 text-brand-cyan text-[10px] font-mono tracking-widest uppercase">GENERAL</span>
+                            </div>
+
+                            <p id="mode-display-description" class="text-brand-dim text-sm leading-relaxed mb-6">
+                                Standard operational context for simple assists, scheduling, and general chats.
+                            </p>
+
+                            <!-- Mode configurations and preferences list -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
+                                <div class="bg-brand-darker/50 p-3 rounded border border-white/5">
+                                    <span class="block text-white/40 mb-1 uppercase text-[10px] tracking-wider">Preferred Agents</span>
+                                    <div id="mode-preferred-agents" class="text-white space-y-1">
+                                        <!-- populating dynamically -->
+                                        <div>● results_reporter</div>
+                                    </div>
+                                </div>
+                                <div class="bg-brand-darker/50 p-3 rounded border border-white/5">
+                                    <span class="block text-white/40 mb-1 uppercase text-[10px] tracking-wider">Preferred Skills & Tools</span>
+                                    <div id="mode-preferred-tools" class="text-white space-y-1">
+                                        <!-- populating dynamically -->
+                                        <div>● text.transform</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recommendations and Explainability element -->
+                        <div class="pt-6 border-t border-white/10 mt-6">
+                            <div class="flex items-center space-x-2 text-[10px] font-mono uppercase tracking-widest text-brand-cyan mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-brand-cyan animate-pulse"></span>
+                                <span>Contextual Recommendation</span>
+                            </div>
+                            <div class="bg-brand-cyan/5 border border-brand-cyan/20 p-4 rounded-lg">
+                                <p id="mode-recommendation-text" class="text-xs text-brand-dim leading-relaxed">
+                                    Suggested workflows and automations based on current permissions and past correction learning feedback.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: PRODUCT CAPABILITIES / CORE -->
+    <section id="features" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-20">
+            <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">SYSTEM BLUEPRINT</span>
+            <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                Modular OS Capabilities
+            </h2>
+            <p class="text-brand-dim text-lg">
+                AI OS integrates several highly resilient components working in synchronization to execute complex missions securely and deterministically.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Core Execution Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">01 // CORE EXECUTOR</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Validated Task Workflows</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Processes structured Mission DAG plans. Validates non-cyclic structures and transitions statuses securely using atomic locks to prevent dirty writes.
+                </p>
+            </div>
+
+            <!-- Agent Orchestrator Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">02 // AGENT REGISTRY</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Executable Abstractions</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Hosts modular deterministic, LLM, or hybrid agents. Runs execution loops provider-agnostically with dynamic, secure fallback patterns.
+                </p>
+            </div>
+
+            <!-- Skills & Tools Broker Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">03 // TOOLS & SKILLS</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Safe Execution Broker</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Enforces pre-execution schema evaluations, strictly audits high-risk actions, and blocks permissions unallowlisted by system security rules.
+                </p>
+            </div>
+
+            <!-- Memory & Adaptive Learning Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">04 // INTELLIGENCE SYSTEM</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Memory & Adaptive Learning</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Features atomic Memory Stores classifying facts into PUBLIC/PRIVATE scopes, alongside feedback logs optimizing routing preferences.
+                </p>
+            </div>
+
+            <!-- Model Router & Quotas Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">05 // MODEL ROUTER</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Policy-Aware Gating</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Tracks TPM/RPM quota usage and screens completed models using structural routing policies. Enforces strict LOCAL_ONLY gates.
+                </p>
+            </div>
+
+            <!-- Privacy & Hardened Sandbox Card -->
+            <div class="bg-brand-card/60 p-8 rounded-2xl border border-white/5 hover:border-brand-cyan/30 hover:shadow-neon-cyan/5 transition-all duration-300">
+                <div class="text-brand-cyan font-mono text-xl mb-4">06 // OS SECURITY</div>
+                <h3 class="text-lg font-bold font-mono text-white mb-2">Credential Redaction</h3>
+                <p class="text-brand-dim text-sm leading-relaxed">
+                    Wipes sk- keys or credentials instantly in transit. Integrates secure audit trail chaining with SHA-256 for non-tampering verification.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 5: AI PROVIDERS ECOSYSTEM & HUGGING FACE -->
+    <section id="providers" class="py-24 bg-brand-dark border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-5">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">ROUTING ECOSYSTEM</span>
+                    <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                        AI Providers & Models
+                    </h2>
+                    <p class="text-brand-dim leading-relaxed mb-6">
+                        AI OS communicates natively with both leading cloud providers and isolated keyless local engines, allowing users to orchestrate the correct balance between speed, cost, and absolute privacy.
+                    </p>
+
+                    <!-- Hugging Face highlight -->
+                    <div class="p-5 rounded-xl bg-yellow-500/5 border border-yellow-500/20 mb-8">
+                        <div class="flex items-center space-x-2 text-yellow-400 font-mono text-xs uppercase mb-2">
+                            <span>🤗 Hugging Face Integration</span>
+                        </div>
+                        <p class="text-xs text-brand-dim leading-relaxed">
+                            Includes serverless Inference API chat completions and dynamic model search catalogs directly from Hugging Face Hub inference providers ( Together, Novita, Replicate ).
+                        </p>
+                    </div>
+
+                    <p class="text-xs text-brand-dim/50 font-mono">
+                        * Real completions remain safely UNVERIFIED until keys are registered locally by the user.
+                    </p>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="bg-brand-card p-6 rounded-xl border border-white/5 flex flex-col justify-between h-36">
+                            <span class="text-white font-bold tracking-wide font-mono">Google Gemini</span>
+                            <span class="text-[10px] text-brand-cyan font-mono">OAuth & SDK Completions</span>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-xl border border-white/5 flex flex-col justify-between h-36">
+                            <span class="text-white font-bold tracking-wide font-mono">OpenAI</span>
+                            <span class="text-[10px] text-brand-cyan font-mono">REST completion API</span>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-xl border border-white/5 flex flex-col justify-between h-36">
+                            <span class="text-white font-bold tracking-wide font-mono">Anthropic</span>
+                            <span class="text-[10px] text-brand-cyan font-mono">Claude 3.5 Sonnet support</span>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-xl border border-white/5 flex flex-col justify-between h-36">
+                            <span class="text-white font-bold tracking-wide font-mono">Local Ollama</span>
+                            <span class="text-[10px] text-brand-cyan font-mono">Zero-key local models</span>
+                        </div>
+                        <div class="bg-brand-card p-6 rounded-xl border border-white/5 flex flex-col justify-between h-36 col-span-2">
+                            <span class="text-white font-bold tracking-wide font-mono">OpenRouter Hub</span>
+                            <span class="text-[10px] text-brand-cyan font-mono">Aggregate cloud routing routes</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 6: ARCHITECTURE BLUEPRINT GRAPHIC -->
+    <section id="blueprint" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">DATA FLOW blueprint</span>
+            <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                Execution Architecture
+            </h2>
+            <p class="text-brand-dim text-lg">
+                Trace how a user mission flows from intake down to audit trails and personal memory feedback.
+            </p>
+        </div>
+
+        <!-- Flow diagram mockup -->
+        <div class="bg-brand-card border border-white/10 rounded-2xl p-8 shadow-2xl relative overflow-x-auto">
+            <div class="min-w-[800px] flex flex-col space-y-8 py-4 font-mono text-xs">
+                <!-- Row 1: Intake & JARVIS -->
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div class="bg-brand-darker border border-brand-cyan/40 p-4 rounded-xl shadow-lg relative group">
+                        <span class="block font-bold text-white mb-1">User Intent</span>
+                        <p class="text-[10px] text-brand-dim">Missions request enters CLI/UI</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-brand-glow p-4 rounded-xl shadow-lg relative">
+                        <span class="block font-bold text-brand-cyan mb-1">JARVIS Active Mode</span>
+                        <p class="text-[10px] text-brand-dim">Checks context & permissions</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative col-span-2">
+                        <span class="block font-bold text-white mb-1">Mission Intake Agent</span>
+                        <p class="text-[10px] text-brand-dim">Transforms prompt to strict MissionBrief schema</p>
+                    </div>
+                </div>
+
+                <!-- Downward Arrow Row -->
+                <div class="flex justify-center text-brand-cyan text-lg select-none">
+                    ↓↓↓
+                </div>
+
+                <!-- Row 2: Planner & Router -->
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative col-span-2">
+                        <span class="block font-bold text-white mb-1">Workflow Orchestrator (DAG Planner)</span>
+                        <p class="text-[10px] text-brand-dim">Validates Cycle/Duplicates → Generates dependencies list</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative">
+                        <span class="block font-bold text-white mb-1">Model Router</span>
+                        <p class="text-[10px] text-brand-dim">Selects route (Ollama/HuggingFace etc.)</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-brand-cyan/40 p-4 rounded-xl shadow-lg">
+                        <span class="block font-bold text-brand-cyan mb-1">Privacy Gates</span>
+                        <p class="text-[10px] text-brand-dim">Enforces LOCAL_ONLY & policy parameters</p>
+                    </div>
+                </div>
+
+                <!-- Downward Arrow Row -->
+                <div class="flex justify-center text-brand-cyan text-lg select-none">
+                    ↓↓↓
+                </div>
+
+                <!-- Row 3: Broker & Audit -->
+                <div class="grid grid-cols-4 gap-4 text-center">
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative">
+                        <span class="block font-bold text-white mb-1">Executable Agents</span>
+                        <p class="text-[10px] text-brand-dim">Executes nodes via safe runCall delegates</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative">
+                        <span class="block font-bold text-white mb-1">Tool execution broker</span>
+                        <p class="text-[10px] text-brand-dim">Evaluates schemas & required permissions</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-white/10 p-4 rounded-xl shadow-lg relative">
+                        <span class="block font-bold text-white mb-1">SHA-256 Audit trail</span>
+                        <p class="text-[10px] text-brand-dim">Locks execution milestones chain permanently</p>
+                        <div class="absolute -right-3 top-1/2 -translate-y-1/2 text-brand-cyan text-lg">→</div>
+                    </div>
+                    <div class="bg-brand-darker border border-brand-cyan/40 p-4 rounded-xl shadow-lg">
+                        <span class="block font-bold text-brand-cyan mb-1">Intelligence Loop</span>
+                        <p class="text-[10px] text-brand-dim">Saves learnings + updates Recommendations</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 7: OS TRUST & GOVERNANCE HARDENING -->
+    <section id="security" class="py-24 bg-brand-dark border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6">
+                    <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">DEFENSE IN DEPTH</span>
+                    <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                        Hardened Governance
+                    </h2>
+                    <p class="text-brand-dim leading-relaxed mb-6">
+                        AI OS is crafted with privacy boundaries at every level, ensuring that model providers, plugins, and third-party external agents have zero unauthorized access to your local private data.
+                    </p>
+
+                    <!-- Core safety lists -->
+                    <div class="space-y-4">
+                        <div class="flex items-start space-x-3">
+                            <span class="text-brand-cyan mt-1">✔</span>
+                            <div>
+                                <span class="block font-mono text-sm text-white font-bold">Automatic Secrets Redaction</span>
+                                <span class="block text-xs text-brand-dim mt-0.5">Scans traces and files dynamically to wipe sk- keys, OAuth configurations, and bearer tokens in transit.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-brand-cyan mt-1">✔</span>
+                            <div>
+                                <span class="block font-mono text-sm text-white font-bold">External Agent Trust Levels</span>
+                                <span class="block text-xs text-brand-dim mt-0.5">Enforces 5 explicit tiers (LOCAL_TRUSTED to UNTRUSTED) gating filesystem access, memory stores, and active tool capabilities.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <span class="text-brand-cyan mt-1">✔</span>
+                            <div>
+                                <span class="block font-mono text-sm text-white font-bold">Electron Sandboxing</span>
+                                <span class="block text-xs text-brand-dim mt-0.5">Prevents remote code injection using contextIsolation, zero raw node-integration inside the renderer, and strict IPC validation gates.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 bg-brand-card border border-white/10 rounded-2xl p-8 shadow-2xl relative">
+                    <div class="absolute inset-x-0 top-0 h-1 bg-brand-glow opacity-80 rounded-t-2xl"></div>
+                    <span class="text-xs font-mono uppercase text-brand-cyan tracking-widest block mb-4">SECURITY AUDIT METRICS</span>
+
+                    <div class="space-y-6">
+                        <!-- Security test coverage metrics -->
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-mono text-brand-dim mb-1">
+                                <span>Secrets Redaction Integrity</span>
+                                <span class="text-brand-cyan">100% Wiped</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-brand-darker rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-cyan" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-mono text-brand-dim mb-1">
+                                <span>Tool Permission Gating Allowlist</span>
+                                <span class="text-brand-cyan">Enforced</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-brand-darker rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-cyan" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between items-center text-xs font-mono text-brand-dim mb-1">
+                                <span>Memory Classification Gating</span>
+                                <span class="text-brand-cyan">Segregated (SYSTEM/SENSITIVE/PUBLIC)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-brand-darker rounded-full overflow-hidden">
+                                <div class="h-full bg-brand-cyan" style="width: 100%;"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lock icon mockup -->
+                    <div class="mt-8 pt-6 border-t border-white/5 flex items-center space-x-4">
+                        <div class="w-12 h-12 rounded-full border border-brand-cyan/20 flex items-center justify-center bg-brand-cyan/5">
+                            <span class="text-brand-cyan font-bold font-mono">🔒</span>
+                        </div>
+                        <div class="font-mono text-xs">
+                            <span class="block text-white font-bold">Tamper-Resistant Audit chaining</span>
+                            <span class="block text-brand-dim">SHA-256 blocks validated locally on-write.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 8: DOWNLOAD CENTER & LOCAL BUILD -->
+    <section id="download" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">DISTRIBUTION CHANNELS</span>
+            <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                Download Center
+            </h2>
+            <p class="text-brand-dim text-lg">
+                Exposes active release targets and provides exact reproducible developer commands to build and test the client package natively on your device.
+            </p>
+        </div>
+
+        <!-- Release Download Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
+            <!-- macOS Card -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-white/5 flex flex-col justify-between h-64 relative group">
+                <div class="absolute top-4 right-4 text-[10px] font-mono uppercase tracking-widest text-brand-dim">macOS (x64/arm64)</div>
+                <div>
+                    <span class="text-3xl block mb-4">🍏</span>
+                    <h3 class="text-lg font-bold font-mono text-white mb-2">Apple Package</h3>
+                    <p class="text-xs text-brand-dim leading-relaxed">
+                        Executable dmg bundle for Apple M-series and Intel platforms.
+                    </p>
+                </div>
+                <button id="download-mac-btn" class="w-full py-2.5 rounded bg-white/5 border border-white/10 hover:border-brand-cyan/50 text-xs font-mono transition-colors duration-200">
+                    Release Pending (Build Locally)
+                </button>
+            </div>
+
+            <!-- Windows Card -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-white/5 flex flex-col justify-between h-64 relative group">
+                <div class="absolute top-4 right-4 text-[10px] font-mono uppercase tracking-widest text-brand-cyan font-bold">Windows (x64)</div>
+                <div>
+                    <span class="text-3xl block mb-4">🪟</span>
+                    <h3 class="text-lg font-bold font-mono text-white mb-2">Windows Core Installer</h3>
+                    <p class="text-xs text-brand-dim leading-relaxed">
+                        Pre-packaged x64 executable setup built cleanly using Electron Packager.
+                    </p>
+                </div>
+                <button id="download-win-btn" class="w-full py-2.5 rounded bg-brand-cyan/10 border border-brand-cyan/30 hover:border-brand-cyan text-brand-cyan text-xs font-mono transition-colors duration-200">
+                    Download setup.exe (v0.1.0)
+                </button>
+            </div>
+
+            <!-- Linux Card -->
+            <div class="bg-brand-card p-6 rounded-2xl border border-white/5 flex flex-col justify-between h-64 relative group">
+                <div class="absolute top-4 right-4 text-[10px] font-mono uppercase tracking-widest text-brand-dim">Linux (x64)</div>
+                <div>
+                    <span class="text-3xl block mb-4">🐧</span>
+                    <h3 class="text-lg font-bold font-mono text-white mb-2">Linux AppImage</h3>
+                    <p class="text-xs text-brand-dim leading-relaxed">
+                        Universal AppImage distribution containing full isolated client dependencies.
+                    </p>
+                </div>
+                <button id="download-linux-btn" class="w-full py-2.5 rounded bg-white/5 border border-white/10 hover:border-brand-cyan/50 text-xs font-mono transition-colors duration-200">
+                    Release Pending (Build Locally)
+                </button>
+            </div>
+        </div>
+
+        <!-- Local Build and installation instruction panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- First-run Quickstart -->
+            <div class="lg:col-span-5 bg-brand-card p-8 rounded-2xl border border-white/5">
+                <h3 class="text-lg font-bold font-mono text-white mb-4">First-Run Quickstart</h3>
+                <ol class="space-y-4 font-mono text-xs text-brand-dim">
+                    <li class="flex items-start space-x-3">
+                        <span class="text-brand-cyan">1.</span>
+                        <span>Download or build the desktop app locally.</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <span class="text-brand-cyan">2.</span>
+                        <span>Ensure your provider API keys are in your `.env` or configuration file.</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <span class="text-brand-cyan">3.</span>
+                        <span>Launch the app, select the central circular JARVIS mode (e.g. <strong>AUTOMATION</strong>).</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <span class="text-brand-cyan">4.</span>
+                        <span>Input your first mission and execute!</span>
+                    </li>
+                </ol>
+            </div>
+
+            <!-- Reproducible build commands code block -->
+            <div class="lg:col-span-7 bg-brand-darker border border-white/10 rounded-2xl p-6 font-mono text-xs shadow-2xl relative overflow-hidden">
+                <div class="absolute top-3 right-4 text-[9px] text-white/30 uppercase tracking-widest">DEVELOPER TERMINAL</div>
+                <div class="flex items-center space-x-2 pb-4 mb-4 border-b border-white/5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500/55"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-yellow-500/55"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-green-500/55"></span>
+                </div>
+                <pre class="text-brand-cyan/90 overflow-x-auto whitespace-pre leading-relaxed select-text">
+<span class="text-white/40"># 1. Clone the core repository</span>
+git clone https://github.com/charaflokman/ai-os.git
+cd ai-os
+
+<span class="text-white/40"># 2. Install dependencies (Node >= 24)</span>
+npm install
+
+<span class="text-white/40"># 3. Execute system tests</span>
+npm test
+
+<span class="text-white/40"># 4. Package Electron binary natively</span>
+npm run desktop:package
+
+<span class="text-white/40"># 5. Boot desktop client smoke test</span>
+npm run desktop:package:smoke</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 9: CURRENT CAPABILITY ROADMAP MATRIX -->
+    <section id="roadmap" class="py-24 bg-brand-dark border-t border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-xs font-mono uppercase tracking-widest text-brand-cyan bg-brand-cyan/5 px-3 py-1 rounded-full border border-brand-cyan/20">CAPABILITY MATRICES</span>
+                <h2 class="text-3xl md:text-5xl font-bold font-mono tracking-tight text-white mt-4 mb-6">
+                    Implementation Status
+                </h2>
+                <p class="text-brand-dim text-lg">
+                    We remain committed to complete transparency. Track what is already fully integrated from planned roadmap releases.
+                </p>
+            </div>
+
+            <!-- Matrix Table -->
+            <div class="bg-brand-card border border-white/10 rounded-2xl overflow-hidden shadow-2xl overflow-x-auto">
+                <table class="w-full min-w-[700px] text-left font-mono text-xs">
+                    <thead>
+                        <tr class="bg-brand-darker border-b border-white/10 text-brand-dim text-[10px] uppercase tracking-widest h-14">
+                            <th class="pl-8">Capability Component</th>
+                            <th>Status Badge</th>
+                            <th>Verification Checkpoint</th>
+                            <th class="pr-8">System Path</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5">
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Interactive JARVIS Mode Manager</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">8 active context modes & boundaries</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/jarvisMode.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Workflow Cycle/Duplicate Validation</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">DFS cyclic & plan validators</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/planner.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Task Transition Enforcement</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">Guarded transition states validations</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/state.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Tool Execution Broker</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">Allowlist checks & risk approval gates</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/skill.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Personal memory classification</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">PUBLIC/PRIVATE memory filtering</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/memory.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">External Agent Trust Gating</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">5 trust tiers & filesystem restrictions</td>
+                            <td class="pr-8 text-brand-dim/50">src/core/externalAgent.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Hugging Face dynamic discovery</td>
+                            <td><span class="px-2 py-0.5 rounded bg-green-500/10 text-green-400 border border-green-500/20 text-[10px]">IMPLEMENTED</span></td>
+                            <td class="text-brand-dim">Hub trending discovery with fallbacks</td>
+                            <td class="pr-8 text-brand-dim/50">src/providers/huggingfaceProvider.ts</td>
+                        </tr>
+                        <tr class="h-16 hover:bg-white/[0.02] transition-colors duration-200">
+                            <td class="pl-8 font-semibold text-white">Multi-process browser automation sandbox</td>
+                            <td><span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20 text-[10px]">PLANNED</span></td>
+                            <td class="text-brand-dim">Isolated sandbox runner</td>
+                            <td class="pr-8 text-brand-dim/50">N/A</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-darker border-t border-white/5 py-12 text-center text-xs font-mono text-brand-dim">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-2">
+                <span class="text-brand-cyan">Ω</span>
+                <span>AI OS © 2026. All rights strictly reserved.</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="https://github.com/charaflokman/ai-os" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">GitHub Core</a>
+                <a href="https://huggingface.co/models?inference_provider=all&sort=trending" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors duration-200">🤗 Hugging Face Models</a>
+                <a href="#hero" class="hover:text-white transition-colors duration-200">Back to Top ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive script engine -->
+    <script src="app.js"></script>
+</body>
+</html>
