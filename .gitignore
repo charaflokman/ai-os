@@ -9,3 +9,8 @@ private/
 
 *.log
 *.tmp
+
+# Standard Node ignore
+node_modules/
+dist/
+package-lock.json
